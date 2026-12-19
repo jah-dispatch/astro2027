@@ -39,7 +39,8 @@
             },
             emeraldAstro: '#10b981',
             violetAstro: '#8b5cf6',
-            roseAstro: '#f43f5e'
+            roseAstro: '#f43f5e',
+            tealAstro: '#2dd4bf'
           }
         }
       }
@@ -52,6 +53,7 @@
       --bg-midnight: #0d1122;
       --gold: #d4af37;
       --gold-light: #e8c97a;
+      --canna-teal: #2dd4bf;
     }
 
     * {
@@ -75,7 +77,7 @@
       background:
         radial-gradient(ellipse at 15% 10%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
         radial-gradient(ellipse at 85% 25%, rgba(139, 92, 246, 0.09) 0%, transparent 50%),
-        radial-gradient(ellipse at 50% 90%, rgba(16, 185, 129, 0.06) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 90%, rgba(45, 212, 191, 0.06) 0%, transparent 55%),
         linear-gradient(180deg, #070913 0%, #0b0f20 50%, #070913 100%);
     }
 
@@ -119,6 +121,10 @@
     .dot-personal {
       background: #fb7185;
       box-shadow: 0 0 8px rgba(251, 113, 133, 0.85);
+    }
+    .dot-canna {
+      background: #2dd4bf;
+      box-shadow: 0 0 8px rgba(45, 212, 191, 0.85);
     }
 
     /* Gold shimmer text */
@@ -260,11 +266,12 @@
         <div>
           <p class="text-[11px] uppercase tracking-[0.22em] text-gold-light/90 font-semibold mb-1">2027 Strategic Almanac &bull; Grand Junction, CO (MST)</p>
           <h2 class="font-serif text-2xl sm:text-3xl text-white leading-tight">Navigate your year with precision&mdash;<span class="italic text-gold-light">day by day</span>.</h2>
-          <p class="text-xs sm:text-sm text-slate-300/90 mt-1 max-w-2xl">Every date in 2027 is mapped to your natal chart. Glowing dots mark major career, money, eclipse/retrograde, and personal activations. Tap any day to open its tactical briefing and save private notes.</p>
+          <p class="text-xs sm:text-sm text-slate-300/90 mt-1 max-w-2xl">Every date in 2027 is mapped to your natal chart. Glowing dots mark major career, CannaWellness 2028 venture, money, eclipse/retrograde, and personal activations. Tap any day to open its tactical briefing and save private notes.</p>
         </div>
         <!-- Color Legend -->
         <div class="flex flex-wrap gap-2 text-[11px] text-slate-300 shrink-0">
           <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-obsidian/60 border border-white/10"><span class="w-2 h-2 rounded-full dot-career"></span>Career / 10H</span>
+          <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-obsidian/60 border border-white/10"><span class="w-2 h-2 rounded-full dot-canna"></span>CannaWellness / 2028</span>
           <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-obsidian/60 border border-white/10"><span class="w-2 h-2 rounded-full dot-money"></span>Money / 2H &amp; 8H</span>
           <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-obsidian/60 border border-white/10"><span class="w-2 h-2 rounded-full dot-retro"></span>Eclipse / Rx</span>
           <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-obsidian/60 border border-white/10"><span class="w-2 h-2 rounded-full dot-personal"></span>Personal / Moon</span>
@@ -295,6 +302,7 @@
         <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
           <button type="button" data-filter="all" class="cal-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all">All</button>
           <button type="button" data-filter="career" class="cal-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all">Career</button>
+          <button type="button" data-filter="canna" class="cal-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all">CannaWellness / 2028</button>
           <button type="button" data-filter="money" class="cal-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all">Money</button>
           <button type="button" data-filter="retro" class="cal-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all">Retro / Eclipse</button>
           <button type="button" data-filter="personal" class="cal-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all">Personal</button>
@@ -344,12 +352,12 @@
     <!-- ==================== VIEW 2: 2027 ROADMAP ==================== -->
     <section id="view-roadmap" class="view-section hidden space-y-6">
       <div class="glass-card rounded-2xl p-5 sm:p-7">
-        <p class="text-[11px] uppercase tracking-[0.22em] text-gold-light/90 font-semibold mb-1">Strategic Career Arc</p>
+        <p class="text-[11px] uppercase tracking-[0.22em] text-gold-light/90 font-semibold mb-1">Strategic Career &amp; Venture Arc</p>
         <h2 class="font-serif text-3xl sm:text-4xl text-white">Your 2027 Inflection Points</h2>
-        <p class="text-sm text-slate-300 mt-2 max-w-3xl">Engineered around your January 2027 new role and proof-of-concept window. Q1 favors bold auditing, fixing bottlenecks, and establishing authority under Mars Retrograde and Saturn in Aries. April onward unlocks direct external momentum as Mars and Jupiter turn direct.</p>
+        <p class="text-sm text-slate-300 mt-2 max-w-3xl">Engineered around your January 2027 new role proof-of-concept window and your 2028 CannaWellness Center &amp; Dispensary vision. Q1 favors bold auditing and sharpening investor materials under Mars Retrograde and Saturn in Aries. March 16 lights up your Aries Midheaven calling, April unlocks direct funding momentum, and May 4 marks your 40th Birthday Solar Return.</p>
       </div>
 
-      <div id="roadmapTimeline" class="relative space-y-4 before:absolute before:left-4 sm:before:left-6 before:top-3 before:bottom-3 before:w-px before:bg-gradient-to-b before:from-gold/60 before:via-violetAstro/40 before:to-emeraldAstro/40"></div>
+      <div id="roadmapTimeline" class="relative space-y-4 before:absolute before:left-4 sm:before:left-6 before:top-3 before:bottom-3 before:w-px before:bg-gradient-to-b before:from-gold/60 before:via-tealAstro/40 before:to-emeraldAstro/40"></div>
     </section>
 
     <!-- ==================== VIEW 3: NATAL BLUEPRINT ==================== -->
@@ -363,7 +371,7 @@
           <div class="flex-1 space-y-3 text-center lg:text-left">
             <p class="text-[11px] uppercase tracking-[0.22em] text-gold-light/90 font-semibold">Interactive Placidus Wheel</p>
             <h2 class="font-serif text-3xl sm:text-4xl text-white leading-tight">Your 12 Natal Houses</h2>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0">Tap any wedge on the celestial wheel&mdash;or select a quick house chip below&mdash;to inspect the exact cusp degree, natal planets inside, ruling planet placement, opposite axis, and how 2027 transits activate that life area.</p>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0">Tap any wedge on the celestial wheel&mdash;or select a quick house chip below&mdash;to inspect the exact cusp degree, natal planets inside, ruling planet placement, opposite axis, and how 2027 transits activate your new role and 2028 CannaWellness Center dream.</p>
             <div id="houseQuickChips" class="flex flex-wrap justify-center lg:justify-start gap-1.5 pt-2"></div>
           </div>
         </div>
@@ -400,6 +408,7 @@
 
         <div class="flex flex-wrap gap-2 mt-4">
           <button type="button" data-intent="career_moves" class="intent-btn px-4 py-2 rounded-full text-xs font-medium border transition-all">Career Moves</button>
+          <button type="button" data-intent="canna_venture" class="intent-btn px-4 py-2 rounded-full text-xs font-medium border transition-all">CannaWellness / Investors</button>
           <button type="button" data-intent="financial_audits" class="intent-btn px-4 py-2 rounded-full text-xs font-medium border transition-all">Financial Audits</button>
           <button type="button" data-intent="high_stakes" class="intent-btn px-4 py-2 rounded-full text-xs font-medium border transition-all">High-Stakes Meetings</button>
           <button type="button" data-intent="rest_recharge" class="intent-btn px-4 py-2 rounded-full text-xs font-medium border transition-all">Rest &amp; Recharge</button>
@@ -508,6 +517,17 @@
             </div>
             <p id="drawerPersonalGuidance" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
           </div>
+
+          <!-- New CannaWellness Center & 2028 Venture Strategy Card -->
+          <div class="glass-card rounded-xl p-4 border-l-2 border-l-tealAstro">
+            <div class="flex items-center gap-2 mb-1.5">
+              <svg class="w-4 h-4 text-tealAstro" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 21v-7m0 0c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6zm0 0c3.5 0 6-2.5 6-6-3.5 0-6 2.5-6 6zm0-5V4" />
+              </svg>
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-teal-300">CannaWellness Center &amp; 2028 Venture</h4>
+            </div>
+            <p id="drawerCannaGuidance" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+          </div>
         </div>
 
         <div class="space-y-2.5 pt-2 border-t border-white/10">
@@ -515,7 +535,7 @@
             <h4 class="text-[11px] uppercase tracking-[0.2em] text-gold-light/85 font-semibold">My Daily Log &amp; Wins</h4>
             <span id="noteStatus" class="text-[10px] text-emerald-400"></span>
           </div>
-          <textarea id="drawerNoteInput" rows="4" placeholder="Record outcomes, ideas, meetings, or intuition for this day..." class="w-full bg-obsidian/80 border border-gold/25 rounded-xl p-3 text-xs sm:text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-gold/60 resize-none"></textarea>
+          <textarea id="drawerNoteInput" rows="4" placeholder="Record outcomes, ideas, meetings, investor leads, or intuition for this day..." class="w-full bg-obsidian/80 border border-gold/25 rounded-xl p-3 text-xs sm:text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-gold/60 resize-none"></textarea>
           <div class="flex items-center justify-between gap-2">
             <button type="button" id="deleteNoteBtn" class="px-3 py-1.5 rounded-full text-xs text-rose-300 hover:bg-rose-500/15 transition-colors hidden">Clear Note</button>
             <button type="button" id="saveNoteBtn" class="ml-auto px-5 py-2 rounded-full text-xs font-semibold bg-gradient-to-r from-gold to-gold-light text-obsidian hover:brightness-110 transition-all shadow-lg">Save to Astro Bible</button>
@@ -629,16 +649,16 @@
     const MONTH_META = [
       { theme: 'Audit, Architecture & Rapid Diagnosis', backdrop: 'Mars stations Rx (Jan 10) in Virgo trining your natal Mercury; Saturn closes in on your Aries North Node (Jan 27-28).', proBase: 'Prioritize diagnosing inefficiencies, killing low-ROI friction, and establishing clear operational baselines in your new role.', personalBase: 'Guard evening downtime as your nervous system adapts to a new rhythm and higher responsibility.' },
       { theme: 'Eclipse Reset & Triple Retrograde Audit', backdrop: 'Solar Eclipse in Aqu (Feb 6), Mercury Rx (Feb 9-Mar 3), & Lunar Eclipse in Vir (Feb 20) hit your 2nd/8th money axis.', proBase: 'Renegotiate budgets, audit software/vendors, and refine pricing or resource allocation. Avoid rushed public launches.', personalBase: 'Simplify commitments and double-check travel/logistical details during the Mercury retrograde bottleneck.' },
-      { theme: 'The 2027 Career Super-Peak', backdrop: 'Saturn conjuncts your Venus (Mar 13) & Jupiter (Mar 16-17) as Neptune crosses your exact Aries Midheaven (Mar 16).', proBase: 'Lock in proof-of-concept wins, formalize long-term processes, and claim visible authority. Your Q1 decisions crystallize here.', personalBase: 'Stay grounded through a rare calling shift-let outdated career identities fall away cleanly.' },
-      { theme: 'Direct Momentum & Scaling Green Light', backdrop: 'Mars turns direct (Apr 1), Jupiter trines Saturn (Apr 3), and Jupiter stations direct (Apr 12) in your 2nd House.', proBase: 'The brakes come off. Execute external launches, pitch expansion, and scale the initiatives you proved in Q1.', personalBase: 'Celebrate measurable wins and let your energy flow outward into confident momentum.' },
-      { theme: 'Taurus Solar Return & Core Consolidation', backdrop: 'Sun illuminates your 11th House (Mercury & Sun returns in Taurus), syncing your network with your new status.', proBase: 'Leverage strategic allies, cross-functional stakeholders, and long-term roadmap planning.', personalBase: 'Honor your Taurus Solar Return with tactile comfort, rest, and deliberate intention setting for your new year.' },
+      { theme: 'The 2027 Career & CannaWellness Super-Peak', backdrop: 'Saturn conjuncts your Venus (Mar 13) & Jupiter (Mar 16-17) as Neptune crosses your exact Aries Midheaven (Mar 16).', proBase: 'Lock in proof-of-concept wins, formalize long-term processes, and claim visible authority. Your Q1 decisions crystallize here.', personalBase: 'Stay grounded through a rare calling shift-let outdated career identities fall away cleanly.' },
+      { theme: 'Direct Momentum & Investor Green Light', backdrop: 'Mars turns direct (Apr 1), Jupiter trines Saturn (Apr 3), and Jupiter stations direct (Apr 12) in your 2nd House.', proBase: 'The brakes come off. Execute external launches, pitch expansion, and scale the initiatives you proved in Q1.', personalBase: 'Celebrate measurable wins and let your energy flow outward into confident momentum.' },
+      { theme: '40th Birthday Solar Return & Core Consolidation', backdrop: 'May 4 marks your 40th Solar Return in Taurus, illuminating your 11th House of allies, angel patrons, and future goals.', proBase: 'Leverage strategic allies, cross-functional stakeholders, and long-term roadmap planning.', personalBase: 'Honor your 40th Taurus Solar Return with tactile comfort, rest, and deliberate intention setting for your second half of life.' },
       { theme: 'Behind-the-Scenes Optimization', backdrop: 'Sun transits your 12th House (Gemini), activating your natal Mars/Chiron axis before Cancer season.', proBase: 'Work quietly on Q3 strategy, clear mental clutter, and mentor or delegate behind the scenes.', personalBase: 'Prioritize sleep, solitude, and subconscious recovery ahead of your July rising-sign reset.' },
-      { theme: 'Cancer Rising Renewal & Mid-Year Review', backdrop: "Sun crosses your Cancer Ascendant (20\u00b046') & 1st House Moon (28\u00b017'); mid-year financial and personal alignment.", proBase: 'Step forward personally as the face of your results. Conduct a clean half-year ROI review.', personalBase: 'Peak personal vitality and intuition-trust your gut in one-on-one relationships and self-care.' },
-      { theme: 'August Eclipses & Value Realignment', backdrop: 'Summer eclipse corridor lights up your 2nd/8th & 10th/4th growth themes, pushing resource upgrades.', proBase: 'Audit compensation, team bandwidth, and Q4 deliverables. Trim scope creep decisively.', personalBase: 'Keep home and family anchors steady while external shifts unfold at work.' },
+      { theme: 'Cancer Rising Renewal & Partner Alignment', backdrop: "Sun crosses your Cancer Ascendant (20\u00b046') & 1st House Moon (28\u00b017'); July 18 Lunar Eclipse tests 7H partnerships.", proBase: 'Step forward personally as the face of your results. Conduct a clean half-year ROI review.', personalBase: 'Peak personal vitality and intuition-trust your gut in one-on-one relationships and self-care.' },
+      { theme: 'August Eclipses & Capital Realignment', backdrop: 'Summer eclipse corridor lights up your 2nd/8th & 10th/4th growth themes, pushing resource upgrades.', proBase: 'Audit compensation, team bandwidth, and Q4 deliverables. Trim scope creep decisively.', personalBase: 'Keep home and family anchors steady while external shifts unfold at work.' },
       { theme: 'Operational Mastery & Precision', backdrop: 'Virgo season activates your 3rd House communication hub with crisp Earth trines to your Taurus planets.', proBase: 'Deliver tight reporting, clean up documentation, and sharpen messaging for leadership reviews.', personalBase: 'Re-establish healthy autumn fitness, meal, and sleep routines.' },
       { theme: 'Partnership & Foundation Calibration', backdrop: 'Libra season highlights your 4th House IC & Part of Fortune opposite your Aries 10th House.', proBase: 'Balance bold Q4 targets with sustainable team pacing and key stakeholder diplomacy.', personalBase: 'Invest in your home sanctuary so you can stay resilient during year-end pushes.' },
       { theme: 'Deep Strategic Leverage', backdrop: "Scorpio season illuminates your 5th House and conjuncts natal Pluto (8\u00b026' Sco) opposite Taurus Sun/Mercury.", proBase: 'Focus on high-leverage, transformative projects and creative breakthroughs with real revenue impact.', personalBase: 'Make room for passion, intimacy, and honest emotional clarity.' },
-      { theme: 'Year-End Authority & Harvest', backdrop: 'Sagittarius-Capricorn transit crosses your 6th House Saturn/Uranus/Neptune before resetting for 2028.', proBase: "Document your full 2027 wins, solidify next year's budget, and set Q1 2028 priorities cleanly.", personalBase: 'Close the year with pride, deliberate rest, and your annual holiday Lunar Return recharge.' }
+      { theme: 'Year-End Authority & 2028 Launch Readiness', backdrop: 'Sagittarius-Capricorn transit crosses your 6th House Saturn/Uranus/Neptune before resetting for 2028.', proBase: "Document your full 2027 wins, solidify next year's budget, and set Q1 2028 priorities cleanly.", personalBase: 'Close the year with pride, deliberate rest, and your annual holiday Lunar Return recharge.' }
     ];
 
     const HOUSES_DATA = [
@@ -696,7 +716,7 @@
         planets: 'Empty natally',
         ruler: "Saturn - sits in your 6th House (Sagittarius 20\u00b013'), favoring reliable, accountable collaborators.",
         axis: "Opposite 1st House (Cancer 20\u00b046') - balancing your own intuition with partner needs.",
-        transit2027: "The July 18 Capricorn Lunar Eclipse (25\u00b048') brings a turning point in a key contract, client relationship, or personal partnership-clear boundaries yield stronger trust."
+        transit2027: "The July 18 Capricorn Lunar Eclipse (25\u00b048') is a decisive turning point for business partners, co-founders, and operating agreements connected to your 2028 CannaWellness Center & Dispensary vision. Clear boundaries yield lasting trust."
       },
       {
         num: 8, roman: 'VIII', sign: 'Aquarius', abbr: 'AQU', sym: '\u2652', cusp: "10\u00b054' Aquarius",
@@ -704,7 +724,7 @@
         planets: 'Empty natally (major eclipse target)',
         ruler: 'Uranus (6th House Sag) & Saturn (6th House Sag) - linking shared leverage to daily workflow mastery.',
         axis: "Opposite 2nd House (Leo 10\u00b054') - joint budgets/taxes vs. personal earnings.",
-        transit2027: "The Feb 6 Solar Eclipse (17\u00b037' Aqu), Mercury Rx (Feb 18-Mar 3), and Aug 17 Lunar Eclipse (24\u00b011' Aqu) overhaul shared resources, vendor budgets, taxes, and equity terms."
+        transit2027: "THE investor & equity corridor of 2027! The Feb 6 Solar Eclipse (17\u00b037' Aqu), Mercury Rx (Feb 18-Mar 3), and Aug 17 Lunar Eclipse (24\u00b011' Aqu) directly activate angel-investor capital, cap-table terms, and shared financing for your 2028 CannaWellness Center."
       },
       {
         num: 9, roman: 'IX', sign: 'Pisces', abbr: 'PIS', sym: '\u2653', cusp: "4\u00b019' Pisces",
@@ -720,7 +740,7 @@
         planets: "North Node Rx 9\u00b056' Ari, Venus 14\u00b030' Ari, Jupiter 14\u00b058' Ari",
         ruler: "Mars - sits in your 12th House (Gemini 19\u00b015'), making quiet behind-the-scenes strategy your secret career weapon.",
         axis: "Opposite 4th House (Libra 3\u00b047') - public legacy anchored by private stability.",
-        transit2027: 'THE centerpiece of 2027! Saturn crosses your North Node (Jan 27-28), Venus (Mar 13), and Jupiter (Mar 16-17) as Neptune crosses your exact Midheaven (Mar 16). Your bold Q1 work turns into lasting authority.'
+        transit2027: 'THE centerpiece of 2027! Saturn crosses your North Node (Jan 27-28), Venus (Mar 13), and Jupiter (Mar 16-17) as Neptune crosses your exact Midheaven (Mar 16). This rare alignment bridges your new role authority with your lucrative CannaWellness Center & Dispensary legacy for the second half of your life.'
       },
       {
         num: 11, roman: 'XI', sign: 'Taurus', abbr: 'TAU', sym: '\u2649', cusp: "10\u00b001' Taurus",
@@ -728,7 +748,7 @@
         planets: "Mercury 10\u00b027' Taurus, Sun 13\u00b041' Taurus",
         ruler: "Venus - sits in your 10th House (Aries 14\u00b030'), connecting loyal networks straight to executive visibility.",
         axis: "Opposite 5th House (Scorpio 10\u00b001') - group strategy vs. personal creative fire.",
-        transit2027: "Mars Rx trines your natal Mercury exact (Jan 10) for razor-sharp diagnostics. Your May 4 Solar Return, May 6 New Moon, and Nov 14 Full Moon harvest major alliance wins."
+        transit2027: "Mars Rx trines your natal Mercury exact (Jan 10) for razor-sharp diagnostics. Your May 4 40th Birthday Solar Return, May 6 New Moon, and Nov 14 Full Moon activate angel patrons, warm introductions, and community allies backing your 2028 CannaWellness Center."
       },
       {
         num: 12, roman: 'XII', sign: 'Gemini', abbr: 'GEM', sym: '\u264a', cusp: "17\u00b053' Gemini",
@@ -745,10 +765,11 @@
         headline: 'Workflow Breakthrough & Margin Insight',
         transits: ["Jupiter Rx (26\u00b016' Leo) trine Natal Uranus (26\u00b016' Sag) - 11:15 AM MST"],
         natalHit: '2nd House (Income) harmonizing with 6th House (Daily Systems)',
-        cats: ['money', 'career'],
+        cats: ['money', 'career', 'canna'],
         rating: 'Green Light',
-        intents: ['financial_audits', 'career_moves'],
+        intents: ['financial_audits', 'career_moves', 'canna_venture'],
         pro: 'Spot a smart automation, process shortcut, or pricing adjustment right before diving deep into your new role. Small operational tweaks yield outsized margin gains.',
+        canna: 'Refine your CannaWellness Center pro forma and dispensary unit economics—highlight a lean, high-margin wellness service model that appeals immediately to angel investors.',
         personal: 'Stay open to unconventional ideas that free up your weekly schedule.'
       },
       '2027-01-07': {
@@ -759,17 +780,19 @@
         rating: 'Green Light',
         intents: ['career_moves', 'rest_recharge'],
         pro: 'Set crisp 90-day operational KPIs for your new role. Build sustainable systems before Mars slows external speed on Jan 10.',
+        canna: 'Draft a compliance and licensing checklist for local wellness-dispensary standards so your 2028 launch timeline looks turnkey.',
         personal: 'Lock in one realistic health or morning-routine anchor for Q1.'
       },
       '2027-01-10': {
         headline: 'Mars Stations Retrograde on Your Natal Mercury',
         transits: ["Mars Stations Rx at 10\u00b026' Virgo - 06:42 AM MST (Exact trine to Natal Mercury 10\u00b027' Taurus)"],
         natalHit: '10th House Ruler activating 3rd/11th House Strategy Axis',
-        cats: ['retro', 'career'],
+        cats: ['retro', 'career', 'canna'],
         rating: 'Audit & Refine',
-        intents: ['eclipses_rx', 'financial_audits', 'career_moves'],
+        intents: ['eclipses_rx', 'financial_audits', 'career_moves', 'canna_venture'],
         peak: true,
         pro: 'Your x-ray vision peaks today. Pivot from rushing new launches to ruthless turnaround work: diagnose bottlenecks, audit proposals, and sharpen deliverables.',
+        canna: 'Audit your investor pitch deck line-by-line. Tightening market comps, regulatory milestones, and build-out budgets now makes your spring angel pitches razor sharp.',
         personal: 'Channel mental intensity into writing, planning, and calm clarity rather than impatience.'
       },
       '2027-01-15': {
@@ -780,6 +803,7 @@
         rating: 'Green Light',
         intents: ['career_moves'],
         pro: 'Rare creative-practical synergy. Blend intuitive vision with modern tools or process upgrades to stand out early in your new role.',
+        canna: 'Sketch the experiential layout of your CannaWellness Center—blending holistic healing aesthetics with compliant modern retail tech.',
         personal: 'Pay attention to sudden flashes of insight during quiet morning routines.'
       },
       '2027-01-22': {
@@ -790,6 +814,7 @@
         rating: 'Green Light',
         intents: ['financial_audits', 'rest_recharge'],
         pro: 'Illuminates the payoff of your early Q1 contributions. Own the visible value you bring to the table.',
+        canna: 'Clarify your personal equity worth and non-negotiables before entering investor or co-founder negotiations.',
         personal: 'Treat yourself to warmth, creativity, and pride in what you have accomplished.'
       },
       '2027-01-27': {
@@ -800,17 +825,19 @@
         rating: 'Power Peak',
         intents: ['career_moves', 'high_stakes'],
         pro: 'Prepare for a pivotal leadership conversation or ownership decision. Step up with calm, structured authority.',
+        canna: 'Rehearse your founder story: why you are the right operator to steward a flagship CannaWellness Center in 2028.',
         personal: 'Notice where comfort has hit a ceiling-choose long-term substance over short-term ease.'
       },
       '2027-01-28': {
         headline: 'Karmic Career Checkpoint: Saturn on North Node',
         transits: ["Saturn (9\u00b056' Aries) EXACT conjunct Natal North Node (9\u00b056' Aries) - 04:18 PM MST"],
         natalHit: '10th House North Node - Life Direction & Authority',
-        cats: ['career'],
+        cats: ['career', 'canna'],
         rating: 'Power Peak',
-        intents: ['career_moves', 'high_stakes'],
+        intents: ['career_moves', 'high_stakes', 'canna_venture'],
         peak: true,
         pro: "A defining 2027 career checkpoint. Claim ownership of the role's hardest problems and present concrete, accountable solutions. Leadership is paying close attention.",
+        canna: 'Karmic green light to commit to your 2028 venture as a serious legacy business—reach out to one seasoned mentor, attorney, or potential strategic partner.',
         personal: 'Ground your nerves with steady breathing and clear boundaries-this is earned maturity.'
       },
       '2027-01-30': {
@@ -821,6 +848,7 @@
         rating: 'Audit & Refine',
         intents: ['rest_recharge'],
         pro: 'Avoid over-promising to please everyone; keep commitments realistic and backed by numbers.',
+        canna: 'Keep investor projections conservative and defensible rather than over-inflating year-one revenue.',
         personal: 'Small compromises with loved ones prevent unnecessary friction.'
       },
       '2027-01-31': {
@@ -831,6 +859,7 @@
         rating: 'Green Light',
         intents: ['rest_recharge', 'high_stakes'],
         pro: 'Empathy and candid honesty strengthen trust with peers or mentors today.',
+        canna: 'Lead conversations about your CannaWellness Center with the healing mission—authenticity attracts aligned wellness patrons.',
         personal: 'Ideal evening for restorative conversation and emotional ease.'
       },
       '2027-02-02': {
@@ -841,6 +870,7 @@
         rating: 'Caution',
         intents: ['financial_audits'],
         pro: 'Expect sudden schedule shifts or tech curveballs. Double-check messages before hitting send.',
+        canna: 'Back up pitch decks and financial models; stay flexible if a prospective partner reschedules.',
         personal: 'Stay flexible and take short screen breaks to keep your nervous system calm.'
       },
       '2027-02-03': {
@@ -851,17 +881,19 @@
         rating: 'Green Light',
         intents: ['high_stakes'],
         pro: 'Use diplomacy and practical warmth to win over skeptical colleagues and align stakeholders before the eclipses hit.',
+        canna: 'Good energy for warm, low-pressure coffee chats with prospective co-founders or commercial real-estate contacts.',
         personal: 'Favor quality over quantity in social plans and spending.'
       },
       '2027-02-06': {
         headline: 'Solar Eclipse: Shared Money & Leverage Reset',
         transits: ["Annular Solar Eclipse at 17\u00b038' Aquarius - 08:56 AM MST"],
         natalHit: '8th House (Taxes, Equity, Shared Budgets & Joint Resources)',
-        cats: ['retro', 'money'],
+        cats: ['retro', 'money', 'canna'],
         rating: 'Caution',
-        intents: ['eclipses_rx', 'financial_audits'],
+        intents: ['eclipses_rx', 'financial_audits', 'canna_venture'],
         peak: true,
         pro: 'Opens a 6-month reset on shared finances, budgets, vendor contracts, or departmental resources. Renegotiate terms and uncover hidden leverage.',
+        canna: 'MAJOR 8H INVESTOR ECLIPSE: Opens a 6-month reset for angel funding, silent partners, and equity structure. Clarify how much capital you need and ideal equity splits for 2028.',
         personal: 'Emotional clarity arrives around joint obligations-release financial clutter cleanly.'
       },
       '2027-02-09': {
@@ -872,6 +904,7 @@
         rating: 'Caution',
         intents: ['eclipses_rx', 'financial_audits'],
         pro: 'Mercury joins Mars and Jupiter retrograde. Expect delayed approvals, revised figures, and slower decision-makers. Double-check every contract and email.',
+        canna: 'Pause signing binding term sheets or LOIs until after March 3. Use this window for due diligence and redlining partnership terms.',
         personal: 'Build extra buffer time into travel and tech backups through March 3.'
       },
       '2027-02-10': {
@@ -882,6 +915,7 @@
         rating: 'Audit & Refine',
         intents: ['financial_audits'],
         pro: 'Big ambitions meet real bandwidth limits. Right-size budgets and say no to inflated scope.',
+        canna: 'Stress-test your dispensary startup budget for unexpected licensing or build-out overruns.',
         personal: 'Avoid impulse spending; focus on appreciating what is already thriving.'
       },
       '2027-02-17': {
@@ -892,6 +926,7 @@
         rating: 'Caution',
         intents: ['eclipses_rx', 'financial_audits'],
         pro: 'Watch for sudden software/vendor costs or scope-creep friction with a group or client. Pause before reacting impulsively.',
+        canna: 'Guard your confidential wellness concept from premature leaks; avoid rushing into partnerships with unvetted contacts.',
         personal: 'Step away from screens if tension spikes; flexibility wins today.'
       },
       '2027-02-18': {
@@ -902,17 +937,19 @@
         rating: 'Audit & Refine',
         intents: ['eclipses_rx', 'financial_audits'],
         pro: 'Revisit tax, equity, or joint-budget details from late January with fresh perspective.',
+        canna: 'Follow up on earlier investor conversations and refine your 8th House financing/equity Q&A sheet.',
         personal: 'Creativity and intuition expand-make room for quiet reflection.'
       },
       '2027-02-20': {
         headline: 'Lunar Eclipse: Cash-Flow & Margin Audit',
         transits: ["Penumbral Lunar Eclipse at 2\u00b005' Virgo - 04:22 PM MST"],
         natalHit: '2nd House Money Axis alongside Mars Retrograde',
-        cats: ['retro', 'money'],
+        cats: ['retro', 'money', 'canna'],
         rating: 'Audit & Refine',
-        intents: ['eclipses_rx', 'financial_audits'],
+        intents: ['eclipses_rx', 'financial_audits', 'canna_venture'],
         peak: true,
         pro: 'Hard proof points surface around what is actually profitable versus what leaks margin. Make a bold cut to a wasteful recurring expense.',
+        canna: 'Trim unnecessary pre-launch overhead and lock down realistic cash-flow projections for your 2028 dispensary & wellness center.',
         personal: 'Release perfectionism and celebrate the concrete clarity you just gained.'
       },
       '2027-02-21': {
@@ -923,26 +960,29 @@
         rating: 'Audit & Refine',
         intents: ['financial_audits', 'eclipses_rx'],
         pro: 'Shift from penny-pinching details to bold value framing, pricing strategy, and creative monetization.',
+        canna: 'Elevate the wellness-tier pricing and membership revenue streams inside your business plan.',
         personal: 'Protect your creative spark and avoid underselling your talents.'
       },
       '2027-03-01': {
         headline: 'Venus Enters Aquarius: Network Leverage',
         transits: ['Venus enters Aquarius (8th House)'],
         natalHit: '8th House collaborative finances & modern alliances',
-        cats: ['money', 'personal'],
+        cats: ['money', 'personal', 'canna'],
         rating: 'Green Light',
-        intents: ['high_stakes'],
+        intents: ['high_stakes', 'canna_venture'],
         pro: 'Great day for collaborative budget negotiations and forward-thinking client rapport.',
+        canna: 'Warm magnetism enters your 8H investor house—ideal for reconnecting with angel prospects and wellness-minded backers.',
         personal: 'Enjoy intellectually stimulating conversations and fresh social energy.'
       },
       '2027-03-03': {
         headline: 'Mercury Stations Direct: Bottleneck Clears',
         transits: ["Mercury Stations Direct at 20\u00b055' Aquarius - 06:18 AM MST"],
         natalHit: '8th House opposing retrograde Jupiter in 2nd House',
-        cats: ['retro', 'money'],
+        cats: ['retro', 'money', 'canna'],
         rating: 'Green Light',
-        intents: ['eclipses_rx', 'high_stakes', 'financial_audits'],
+        intents: ['eclipses_rx', 'high_stakes', 'financial_audits', 'canna_venture'],
         pro: 'Stalled invoices, tax questions, and paused approvals start moving again. Clear up any February miscommunications cleanly.',
+        canna: 'Unblocks stalled replies from prospective investors, attorneys, or real-estate contacts. Resume sending your refined pitch deck.',
         personal: 'Exhale-mental fog begins lifting over the next 48 hours.'
       },
       '2027-03-08': {
@@ -953,39 +993,43 @@
         rating: 'Green Light',
         intents: ['rest_recharge', 'career_moves'],
         pro: "Step back from daily weeds to sketch your Q2-Q4 strategic vision before next week's career super-peak.",
+        canna: 'Set a clear intention for the exact kind of partner you want—values-aligned, capitalized, and respectful of your wellness mission.',
         personal: 'Powerful intuition-rest, meditate, or dream big.'
       },
       '2027-03-13': {
         headline: 'Saturn Conjunct Natal Venus: Formal Authority',
         transits: ["Saturn (14\u00b032' Aries) EXACT conjunct Natal Venus (14\u00b030' Aries) - 09:05 AM MST"],
         natalHit: '10th House Career, Reputation & Agreements',
-        cats: ['career', 'money'],
+        cats: ['career', 'money', 'canna'],
         rating: 'Power Peak',
-        intents: ['career_moves', 'high_stakes'],
+        intents: ['career_moves', 'high_stakes', 'canna_venture'],
         peak: true,
         pro: 'Prime day to lock in a formal agreement, confirm realistic KPIs, or present a high-value creative/strategic win with financial backing.',
+        canna: 'Favorable for signing NDAs, advisory agreements, or formalizing co-founder expectations rooted in long-term integrity.',
         personal: 'Values-driven commitments feel deeply reassuring rather than restrictive.'
       },
       '2027-03-16': {
         headline: 'Neptune Exact on Your Midheaven (Once in a Lifetime)',
         transits: ["Neptune (3\u00b047' Aries) EXACT conjunct Natal MC (3\u00b047' Aries) - 01:40 PM MST"],
         natalHit: "Exact Midheaven (3\u00b047' Aries) - Calling & Public Legacy",
-        cats: ['career', 'personal'],
+        cats: ['career', 'personal', 'canna'],
         rating: 'Power Peak',
-        intents: ['career_moves', 'high_stakes'],
+        intents: ['career_moves', 'high_stakes', 'canna_venture'],
         peak: true,
         pro: 'A generational turning point for your public reputation. Align your role with authentic vision and impact-anything purely performative loses its pull.',
+        canna: 'THE PIVOTAL CANNAWELLNESS CALLING: Neptune exact on your Aries Midheaven (3\u00b047\') is a once-in-a-lifetime alignment pointing straight at your lucrative CannaWellness Center & Dispensary legacy. Approaching age 40 on May 4, this transit directs the second half of your life toward mission-driven ownership—trust the vision and act boldly.',
         personal: 'Journal your intuition today; dreams and quiet insights carry real directional weight.'
       },
       '2027-03-17': {
         headline: 'Saturn Conjunct Natal Jupiter: Disciplined Scaling',
         transits: ["Saturn (14\u00b058' Aries) EXACT conjunct Natal Jupiter (14\u00b058' Aries) - 03:20 PM MST"],
         natalHit: '10th House Expansion Meets Structure',
-        cats: ['career', 'money'],
+        cats: ['career', 'money', 'canna'],
         rating: 'Power Peak',
-        intents: ['career_moves', 'high_stakes'],
+        intents: ['career_moves', 'high_stakes', 'canna_venture'],
         peak: true,
         pro: 'Your Q1 proof-of-concept milestone. Present hard evidence of what worked and put durable structure around the growth you want next.',
+        canna: 'Ground yesterday\'s Neptune calling in stone: pair your CannaWellness dream with a concrete 12-to-18-month roadmap to hit the 2028 launch.',
         personal: 'Confidence peaks when backed by receipts-own your progress without rushing.'
       },
       '2027-03-20': {
@@ -996,6 +1040,7 @@
         rating: 'Green Light',
         intents: ['career_moves'],
         pro: 'Fresh spotlight on your leadership trajectory. Start priming stakeholders for your April rollout.',
+        canna: 'Aries season puts your founder brand in focus—prep a crisp 2-minute verbal pitch for spring networking.',
         personal: 'Renewed vitality and clarity-shake off winter inertia.'
       },
       '2027-03-22': {
@@ -1006,6 +1051,7 @@
         rating: 'Audit & Refine',
         intents: ['rest_recharge', 'high_stakes'],
         pro: "Balance intense career momentum with sustainable pacing so you don't burn out before April.",
+        canna: 'Check that any potential partner shares your commitment to balance, ethics, and community roots.',
         personal: 'Clear clutter at home and nurture your closest relationships.'
       },
       '2027-03-27': {
@@ -1016,6 +1062,7 @@
         rating: 'Green Light',
         intents: ['high_stakes', 'career_moves'],
         pro: 'Strong day for behind-the-scenes influence, aligning key decision-makers, and securing buy-in.',
+        canna: 'Hold private, high-trust 1:1 conversations with serious investors or local industry insiders.',
         personal: 'Deep emotional resilience and grounded self-assurance.'
       },
       '2027-03-28': {
@@ -1026,38 +1073,42 @@
         rating: 'Caution',
         intents: ['financial_audits'],
         pro: 'Hold off on impulsive budget changes; sleep on wild new ideas first.',
+        canna: 'Pause before making sudden changes to your equity offer or brand aesthetic.',
         personal: 'Spontaneity is fun today-keep spending playful yet bounded.'
       },
       '2027-04-01': {
         headline: 'Mars Stations Direct: Execution Green Light',
         transits: ["Mars Stations Direct at ~21\u00b0 Leo - 08:15 AM MST"],
         natalHit: '10th House Ruler Direct in 2nd House (Income)',
-        cats: ['career', 'money'],
+        cats: ['career', 'money', 'canna'],
         rating: 'Power Peak',
-        intents: ['career_moves', 'high_stakes'],
+        intents: ['career_moves', 'high_stakes', 'canna_venture'],
         peak: true,
         pro: 'The 12-week retrograde ends! Shift from internal auditing to full external execution, pitching, and scaling proven wins.',
+        canna: 'Launch active investor outreach. With Mars direct in your 2nd House, your pitch energy turns magnetic and results-driven.',
         personal: 'Physical drive and decisiveness snap back online-capitalize on the surge.'
       },
       '2027-04-03': {
         headline: 'Jupiter Trine Saturn Exact: Built to Last',
         transits: ['Jupiter (Leo, 2H) trine Saturn (Aries, 10H) - 11:02 AM MST'],
         natalHit: 'Fire Trine Linking 2nd House Revenue & 10th House Authority',
-        cats: ['career', 'money'],
+        cats: ['career', 'money', 'canna'],
         rating: 'Power Peak',
-        intents: ['career_moves', 'financial_audits', 'high_stakes'],
+        intents: ['career_moves', 'financial_audits', 'high_stakes', 'canna_venture'],
         pro: 'One of the luckiest structural days of 2027. Ambition meets execution-ideal for big proposals, promotions, or scaling commitments.',
+        canna: 'Prime angel-investor synergy! Capital (2H) harmonizes directly with business authority (10H)—schedule a flagship pitch or partnership meeting.',
         personal: 'Deep sense of steadiness and earned optimism.'
       },
       '2027-04-06': {
         headline: 'New Moon in Aries: Bold Career Launchpad',
         transits: ["New Moon in Aries 16\u00b056'"],
         natalHit: '10th House (Right beside Natal Venus & Jupiter)',
-        cats: ['career'],
+        cats: ['career', 'canna'],
         rating: 'Power Peak',
-        intents: ['career_moves', 'high_stakes'],
+        intents: ['career_moves', 'high_stakes', 'canna_venture'],
         peak: true,
         pro: 'Your premier 2027 New Moon for pitching, launching, or claiming a visible leadership mandate.',
+        canna: 'Plant the official seed for your 2028 CannaWellness Center entity, brand name, or investor shortlist.',
         personal: 'Channel bold Aries courage into one unmistakable personal goal.'
       },
       '2027-04-10': {
@@ -1068,6 +1119,7 @@
         rating: 'Green Light',
         intents: ['career_moves', 'high_stakes'],
         pro: 'Pitch unconventional solutions-your message lands with punch and originality.',
+        canna: 'Send a punchy, memorable follow-up note to an investor or wellness collaborator.',
         personal: 'Refreshing conversations spark new curiosity.'
       },
       '2027-04-11': {
@@ -1078,17 +1130,19 @@
         rating: 'Green Light',
         intents: ['career_moves', 'high_stakes'],
         pro: 'Tackle your most intimidating deliverable today-your stamina and charisma are aligned.',
+        canna: 'High-confidence day to scout potential locations or make a bold ask to a prospective partner.',
         personal: 'Great day for physical movement, adventure, and decisive confidence.'
       },
       '2027-04-12': {
         headline: 'Jupiter Stations Direct: Income Momentum Unlocked',
         transits: ["Jupiter Stations Direct at ~17\u00b0 Leo - 05:30 PM MST"],
         natalHit: '2nd House (Personal Revenue, Value & Resources)',
-        cats: ['money', 'career'],
+        cats: ['money', 'career', 'canna'],
         rating: 'Power Peak',
-        intents: ['financial_audits', 'career_moves'],
+        intents: ['financial_audits', 'career_moves', 'canna_venture'],
         peak: true,
         pro: "Green light on revenue growth, pricing expansion, and financial confidence. Q1's audits begin compounding into visible payoff.",
+        canna: 'Financial confidence unlocks for your venture—favorable window to finalize fundraising targets and capital-allocation plans for 2028.',
         personal: 'Generosity and optimism return-enjoy a meaningful reward for your discipline.'
       },
       '2027-04-20': {
@@ -1099,6 +1153,7 @@
         rating: 'Green Light',
         intents: ['rest_recharge', 'financial_audits'],
         pro: 'See tangible payoff from a creative or high-leverage project launched earlier this year.',
+        canna: 'Share your brand mood board or dispensary experience concept with trusted 11H allies for honest feedback.',
         personal: 'Rich emotional intensity-celebrate deep connection and authentic joy.'
       },
       '2027-04-21': {
@@ -1109,27 +1164,30 @@
         rating: 'Green Light',
         intents: ['high_stakes', 'career_moves'],
         pro: 'Close agreements, deliver sharp presentations, and drive decisions to completion.',
+        canna: 'Deliver tight, persuasive answers during investor Q&A or vendor negotiations.',
         personal: 'Clear head, quick reflexes, and direct honesty.'
       },
       '2027-05-04': {
-        headline: 'Your Taurus Solar Return Window',
+        headline: 'Your 40th Birthday Taurus Solar Return',
         transits: ["Sun conjunct Natal Sun (13\u00b041' Taurus) - 04:12 PM MST"],
-        natalHit: '11th House (Allies, Networks & Future Goals)',
-        cats: ['personal', 'career'],
-        rating: 'Green Light',
-        intents: ['rest_recharge', 'career_moves'],
+        natalHit: '11th House (Allies, Networks, Angel Patrons & Future Goals)',
+        cats: ['personal', 'career', 'canna'],
+        rating: 'Power Peak',
+        intents: ['rest_recharge', 'career_moves', 'canna_venture'],
         peak: true,
-        pro: 'Reset your annual career intentions around the alliances and long-term goals that genuinely elevate you.',
-        personal: 'Celebrate yourself richly. Good food, beauty, and calm reflection recharge your batteries.'
+        pro: 'Happy 40th Birthday! Reset your annual career intentions around the alliances and executive goals that elevate your next decade.',
+        canna: 'ENTERING AGE 40 — SECOND-HALF FOUNDATION RESET: Your 40th Solar Return illuminates patrons, networks, and angel allies. Claim this milestone as the launchpad for cultivating your 2028 CannaWellness Center & Dispensary.',
+        personal: 'Celebrate turning 40 richly! Good food, beauty, and deliberate gratitude set the tone for the second half of your life.'
       },
       '2027-05-06': {
         headline: 'New Moon in Taurus: 11th House Growth',
         transits: ["New Moon in Taurus 15\u00b042'"],
         natalHit: '11th House right beside your Natal Sun & Mercury',
-        cats: ['career', 'personal'],
+        cats: ['career', 'personal', 'canna'],
         rating: 'Green Light',
-        intents: ['career_moves', 'rest_recharge'],
+        intents: ['career_moves', 'rest_recharge', 'canna_venture'],
         pro: 'Plant seeds for long-term alliances, strategic teams, and scalable goals.',
+        canna: 'Prime New Moon to cultivate angel-investor introductions and holistic wellness community ties.',
         personal: 'Anchor into grounding sensory comforts and steady confidence.'
       },
       '2027-05-14': {
@@ -1140,6 +1198,7 @@
         rating: 'Green Light',
         intents: ['career_moves', 'high_stakes'],
         pro: 'Precision workflow energy returns-tackle complex logistics while allies stay warmly supportive.',
+        canna: 'Pair crisp operational research with warm 11H networking to attract aligned dispensary backers.',
         personal: 'Enjoy elevated taste, calm pleasure, and loyal friendships.'
       },
       '2027-05-20': {
@@ -1150,6 +1209,7 @@
         rating: 'Audit & Refine',
         intents: ['rest_recharge'],
         pro: 'Wrap up lingering creative iterations before summer planning kicks in.',
+        canna: 'Release any secondary business ideas that dilute focus from your flagship CannaWellness vision.',
         personal: 'Release what no longer lights you up; protect your peace.'
       },
       '2027-05-28': {
@@ -1160,6 +1220,7 @@
         rating: 'Caution',
         intents: ['high_stakes'],
         pro: 'Powerful day to lead transformation, but stay agile if unexpected tech or schedule disruptions hit.',
+        canna: 'Stay adaptable around regulatory updates or commercial property timelines.',
         personal: 'Channel excess adrenaline into focused exercise or creative expression.'
       },
       '2027-06-04': {
@@ -1170,6 +1231,7 @@
         rating: 'Audit & Refine',
         intents: ['rest_recharge'],
         pro: 'Ideal for quiet research, background planning, and decluttering mental noise.',
+        canna: 'Quietly research competitor dispensaries, wellness service menus, and compliance nuances behind the scenes.',
         personal: 'Prioritize deep sleep, journaling, and screen-free downtime.'
       },
       '2027-06-06': {
@@ -1180,6 +1242,7 @@
         rating: 'Green Light',
         intents: ['career_moves'],
         pro: 'Innovative solutions feel effortless today-trust subtle strategic nudges.',
+        canna: 'Imagine one signature differentiator that sets your CannaWellness Center apart from every standard dispensary.',
         personal: 'Creative inspiration flows easily through music, art, or quiet walks.'
       },
       '2027-06-10': {
@@ -1190,6 +1253,7 @@
         rating: 'Caution',
         intents: ['eclipses_rx', 'rest_recharge'],
         pro: 'Review personal pitches, bios, and half-year deliverables carefully before publishing.',
+        canna: 'Polish your founder bio and executive summary carefully before sending to new angel prospects.',
         personal: 'Slow down emotionally-old memories may surface simply to be integrated.'
       },
       '2027-06-15': {
@@ -1201,6 +1265,7 @@
         intents: ['career_moves'],
         peak: true,
         pro: 'Major tailwind for bold, modernizing reforms that reshape how you operate over the coming years.',
+        canna: 'Macro tailwinds favor innovative wellness models—trust that timing is ripening ahead of your 2028 build-out.',
         personal: 'Feel empowered releasing outdated self-limitations cleanly.'
       },
       '2027-06-19': {
@@ -1211,6 +1276,7 @@
         rating: 'Audit & Refine',
         intents: ['rest_recharge'],
         pro: 'A busy work cycle peaks-celebrate finished milestones and trim unsustainable obligations.',
+        canna: 'Keep your 2028 venture work sustainable alongside your day role—delegate legal or accounting prep where possible.',
         personal: "Honor your body's signals for rest and movement."
       },
       '2027-06-28': {
@@ -1221,6 +1287,7 @@
         rating: 'Green Light',
         intents: ['rest_recharge', 'high_stakes'],
         pro: 'Quiet conviction guides complex decisions-trust your read on people.',
+        canna: 'Trust your instincts when evaluating whether a prospective investor truly aligns with your ethics.',
         personal: 'Rich inner alignment and calm spiritual grounding.'
       },
       '2027-07-04': {
@@ -1231,6 +1298,7 @@
         rating: 'Green Light',
         intents: ['rest_recharge', 'career_moves'],
         pro: 'Clarity snaps back to communication and half-year planning.',
+        canna: 'Resume pitch outreach with a refreshed personal presence and clear narrative.',
         personal: 'Your personal New Year in Cancer-set bold intentions for how you want to show up.'
       },
       '2027-07-09': {
@@ -1241,17 +1309,19 @@
         rating: 'Audit & Refine',
         intents: ['eclipses_rx'],
         pro: 'Review the idealism of your spring career moves and ground dreams into realistic metrics.',
+        canna: 'Audit your March 16 CannaWellness vision against real timelines, budgets, and permitting milestones.',
         personal: 'Dreams and intuition turn inward-journal recurring themes.'
       },
       '2027-07-11': {
         headline: 'Jupiter Trine Saturn (Final Exact Pass)',
         transits: ['Jupiter trine Saturn (Final 2027 Pass)'],
         natalHit: '2nd House Income & 10th House Authority locked together',
-        cats: ['career', 'money'],
+        cats: ['career', 'money', 'canna'],
         rating: 'Power Peak',
-        intents: ['career_moves', 'financial_audits'],
+        intents: ['career_moves', 'financial_audits', 'canna_venture'],
         peak: true,
         pro: 'Lock in the final structural upgrades from the bold pivot you began in January.',
+        canna: 'Final 2027 fire-trine pass to lock in anchor funding, partnership commitments, or major build-out milestones for 2028.',
         personal: 'Steady pride in measurable growth and disciplined resilience.'
       },
       '2027-07-13': {
@@ -1262,38 +1332,42 @@
         rating: 'Green Light',
         intents: ['rest_recharge', 'high_stakes'],
         pro: 'Strong personal magnetism for presentations, interviews, and leading from the front.',
+        canna: 'Your founder charisma is at its annual peak—ideal for in-person investor lunches and site tours.',
         personal: 'You radiate authenticity-prioritize self-care and emotional honesty.'
       },
       '2027-07-18': {
         headline: 'Lunar Eclipse in Capricorn: Partnership Peak',
         transits: ["Lunar Eclipse in Capricorn 25\u00b048'"],
         natalHit: '7th House Partnerships & Contracts opposite 1st House Moon',
-        cats: ['retro', 'personal'],
+        cats: ['retro', 'personal', 'canna'],
         rating: 'Caution',
-        intents: ['eclipses_rx', 'high_stakes'],
+        intents: ['eclipses_rx', 'high_stakes', 'canna_venture'],
         pro: 'A pivotal contract, client dynamic, or key partnership reaches a turning point.',
+        canna: 'MAJOR 7H PARTNER ECLIPSE: A decisive yes/no turning point with a business partner or investor candidate. Protect your boundaries and equity terms.',
         personal: 'Balance caring for others with protecting your own emotional boundaries.'
       },
       '2027-07-26': {
         headline: 'Jupiter Enters Virgo: Systems Expansion',
         transits: ['Jupiter enters Virgo (3rd House)'],
         natalHit: 'Expanding communication, writing, local influence & operational mastery',
-        cats: ['career', 'money'],
+        cats: ['career', 'money', 'canna'],
         rating: 'Power Peak',
-        intents: ['career_moves', 'high_stakes'],
+        intents: ['career_moves', 'high_stakes', 'canna_venture'],
         peak: true,
         pro: 'Major 12-month tailwind for sharp strategy, publishing, teaching, and high-efficiency systems.',
+        canna: 'Huge 12-month boost for SOPs, local community outreach, dispensary licensing paperwork, and wellness brand storytelling.',
         personal: 'Curiosity surges-great time to learn a high-value skill.'
       },
       '2027-08-02': {
         headline: 'August Solar Eclipse Reset',
         transits: ["Total Solar Eclipse in Leo 9\u00b054' - 04:05 AM MST"],
         natalHit: '2nd House (Value, Pricing & Creative Output)',
-        cats: ['retro', 'money'],
+        cats: ['retro', 'money', 'canna'],
         rating: 'Audit & Refine',
-        intents: ['eclipses_rx', 'financial_audits'],
+        intents: ['eclipses_rx', 'financial_audits', 'canna_venture'],
         peak: true,
         pro: 'A second-half revenue pivot. Double down on signature skills that differentiate your business results.',
+        canna: 'Second-half financial reset for your 2028 venture—upgrade revenue projections, product mix, and pricing tiers.',
         personal: 'Let go of outdated money stories and step into bolder self-worth.'
       },
       '2027-08-09': {
@@ -1304,16 +1378,18 @@
         rating: 'Audit & Refine',
         intents: ['eclipses_rx'],
         pro: 'Audit your spring commitments and tighten processes before Q4 acceleration.',
+        canna: 'Review legal/operating structures and address any permitting gaps before autumn.',
         personal: 'Trim perfectionism; steady sustainability beats relentless grinding.'
       },
       '2027-08-17': {
         headline: 'August Lunar Eclipse: Shared Boundaries',
         transits: ["Lunar Eclipse in Aquarius 24\u00b011' - 01:15 AM MST"],
         natalHit: '8th House (Shared Finances & Energy Exchanges)',
-        cats: ['retro', 'money'],
+        cats: ['retro', 'money', 'canna'],
         rating: 'Caution',
-        intents: ['eclipses_rx', 'financial_audits'],
+        intents: ['eclipses_rx', 'financial_audits', 'canna_venture'],
         pro: 'Finalize a lingering budget or team-resource agreement so Q4 runs lean and clean.',
+        canna: 'Close the loop on an investor term sheet or walk cleanly away from capital that comes with misaligned strings.',
         personal: 'Release emotional obligations that drain more than they nourish.'
       },
       '2027-08-31': {
@@ -1325,6 +1401,7 @@
         intents: ['career_moves', 'high_stakes'],
         peak: true,
         pro: 'One of the brightest days of the second half for pitches, launches, and locking in Q4 momentum.',
+        canna: 'Deliver a standout local pitch, sign a key vendor, or lock in your 2028 pre-launch marketing plan.',
         personal: 'Crisp mental clarity paired with generous enthusiasm.'
       },
       '2027-09-15': {
@@ -1335,6 +1412,7 @@
         rating: 'Audit & Refine',
         intents: ['rest_recharge'],
         pro: 'Step back from spreadsheets to confirm your Q4 plan aligns with the bigger vision.',
+        canna: 'Reconnect with the wellness heart of your brand so numbers and mission stay aligned.',
         personal: 'Soothing emotional release-protect quiet evening downtime.'
       },
       '2027-09-28': {
@@ -1345,6 +1423,7 @@
         rating: 'Audit & Refine',
         intents: ['high_stakes'],
         pro: 'Verify promises with hard facts while trusting your gut about long-term power dynamics.',
+        canna: 'Verify investor proof-of-funds and realistic timelines—pair optimism with ironclad contracts.',
         personal: 'Avoid escapism; stay anchored in your home base.'
       },
       '2027-09-30': {
@@ -1355,6 +1434,7 @@
         rating: 'Green Light',
         intents: ['rest_recharge'],
         pro: 'Reset sustainable work-life boundaries before the year-end sprint.',
+        canna: 'Envision the physical sanctuary feel of your future CannaWellness Center space.',
         personal: 'Beautify your living space and invest in harmony with loved ones.'
       },
       '2027-10-07': {
@@ -1365,6 +1445,7 @@
         rating: 'Caution',
         intents: ['eclipses_rx'],
         pro: 'Rework Q4 creative campaigns, messaging, or high-stakes proposals carefully.',
+        canna: 'Refine brand logos, packaging concepts, and wellness menu copy before finalizing.',
         personal: 'Old passions or unfinished creative projects deserve a second look.'
       },
       '2027-10-14': {
@@ -1375,17 +1456,19 @@
         rating: 'Green Light',
         intents: ['high_stakes', 'rest_recharge'],
         pro: 'Ideal for stakeholder alignment and resetting Q4 expectations with calm diplomacy.',
+        canna: 'Check alignment with your partner or advisors on Q1 2028 build-out milestones.',
         personal: 'Invest in home comfort and quality time with people who ground you.'
       },
       '2027-10-15': {
         headline: 'Full Moon in Aries: Career Spotlight',
         transits: ["Full Moon in Aries 21\u00b058'"],
         natalHit: '10th House Career & Public Recognition',
-        cats: ['career'],
+        cats: ['career', 'canna'],
         rating: 'Power Peak',
-        intents: ['career_moves', 'high_stakes'],
+        intents: ['career_moves', 'high_stakes', 'canna_venture'],
         peak: true,
         pro: 'Major visibility for the authority and results you built across 2027.',
+        canna: 'Harvest the reputation built since March 16—publicly step into your identity as a wellness founder.',
         personal: 'Celebrate bold courage and stand tall in your achievements.'
       },
       '2027-10-28': {
@@ -1396,6 +1479,7 @@
         rating: 'Green Light',
         intents: ['eclipses_rx', 'high_stakes'],
         pro: 'Green light to finalize year-end contracts and rollout plans.',
+        canna: 'Clear to execute lease reviews, creative vendor contracts, or operating agreements.',
         personal: 'Conversations regain ease and mutual understanding.'
       },
       '2027-10-29': {
@@ -1406,26 +1490,29 @@
         rating: 'Green Light',
         intents: ['rest_recharge', 'career_moves'],
         pro: 'Focus exclusively on your highest-leverage Q4 initiatives.',
+        canna: 'Double down on the highest-margin signature offerings for your 2028 wellness center.',
         personal: 'Intimate, restorative energy for passion projects.'
       },
       '2027-11-01': {
         headline: 'Pluto Activation: Deep Strategic Leverage',
         transits: ["Sun conjunct Natal Pluto (8\u00b026' Scorpio) - 06:50 AM MST"],
         natalHit: '4th/5th House Cusp opposing Taurus Sun/Mercury',
-        cats: ['career', 'personal'],
+        cats: ['career', 'personal', 'canna'],
         rating: 'Power Peak',
-        intents: ['high_stakes', 'career_moves'],
+        intents: ['high_stakes', 'career_moves', 'canna_venture'],
         pro: 'Cut straight to the root of a stubborn Q4 challenge. Your persuasive power and focus are razor sharp.',
+        canna: 'High-leverage negotiation day—command the room with conviction when finalizing equity or investor commitments.',
         personal: 'Welcome emotional truth-deep conversations clear stale air.'
       },
       '2027-11-14': {
         headline: 'Full Moon in Taurus: Annual Culmination',
         transits: ["Full Moon in Taurus 21\u00b030'"],
         natalHit: '11th House Community & Long-Term Goals',
-        cats: ['personal', 'career'],
+        cats: ['personal', 'career', 'canna'],
         rating: 'Green Light',
-        intents: ['rest_recharge', 'career_moves'],
+        intents: ['rest_recharge', 'career_moves', 'canna_venture'],
         pro: 'Harvest the rewards of key alliances forged throughout the year.',
+        canna: 'Celebrate the investor, partner, and wellness network milestones cultivated since your May 4 40th birthday.',
         personal: 'Deep gratitude, sensory comfort, and grounded peace.'
       },
       '2027-11-28': {
@@ -1436,6 +1523,7 @@
         rating: 'Green Light',
         intents: ['career_moves', 'rest_recharge'],
         pro: 'Draft your 2028 workflow blueprint and operational priorities cleanly.',
+        canna: 'Build your Q1 2028 launch-readiness checklist for staffing, inventory, and wellness programming.',
         personal: 'Refresh daily wellness habits ahead of December festivities.'
       },
       '2027-12-13': {
@@ -1446,16 +1534,18 @@
         rating: 'Audit & Refine',
         intents: ['rest_recharge'],
         pro: 'Clear lingering mental loose ends and delegate cleanly before holiday downtime.',
+        canna: 'Step back from planning fatigue; trust the groundwork you laid all year.',
         personal: 'Let go of overthinking; quiet evenings bring deep clarity.'
       },
       '2027-12-21': {
         headline: 'Winter Solstice: 2027 Harvest & 2028 Setup',
         transits: ['Sun enters Capricorn - 03:42 PM MST'],
         natalHit: '6th House Daily Mastery',
-        cats: ['career', 'personal'],
+        cats: ['career', 'personal', 'canna'],
         rating: 'Green Light',
-        intents: ['rest_recharge', 'career_moves'],
+        intents: ['rest_recharge', 'career_moves', 'canna_venture'],
         pro: 'Compile your 2027 wins deck, lock in Q1 2028 operational priorities, and delegate cleanly before the holidays.',
+        canna: 'Toast the year that turned your CannaWellness Center dream into a concrete 2028 launch plan—set your Q1 2028 execution targets.',
         personal: 'Slow down, honor how far you climbed this year, and step into restorative rest.'
       },
       '2027-12-27': {
@@ -1466,6 +1556,7 @@
         rating: 'Green Light',
         intents: ['rest_recharge', 'career_moves'],
         pro: 'Set one disciplined, realistic intention for how you want to operate in Q1 2028.',
+        canna: 'Anchor your vision (Neptune) into disciplined daily steps (Capricorn) as 2028 officially arrives.',
         personal: 'Calm closure on an extraordinary career-building year.'
       }
     };
@@ -1492,7 +1583,7 @@
       { cat: 'angles', title: 'Part of Fortune', detail: "Libra 5\u00b022' \u2022 4th House", note: 'Thrives when home life and partnerships stay balanced and harmonious.' },
       { cat: 'angles', title: 'Vertex in Sagittarius', detail: "6\u00b029' \u2022 5th House", note: 'Fated creative breakthroughs and expansive turning points.' },
       { cat: 'houses', title: '1st & 7th House Axis', detail: "Cancer 20\u00b046' / Cap 20\u00b046'", note: 'Self-leadership & intuition balanced with grounded partnerships.' },
-      { cat: 'houses', title: '2nd & 8th House Axis', detail: "Leo 10\u00b054' / Aqu 10\u00b054'", note: 'Active 2027 eclipse axis: income, pricing, budgets & shared leverage.' },
+      { cat: 'houses', title: '2nd & 8th House Axis', detail: "Leo 10\u00b054' / Aqu 10\u00b054'", note: 'Active 2027 eclipse axis: income, pricing, budgets & shared investor leverage.' },
       { cat: 'houses', title: '3rd & 9th House Axis', detail: "Virgo 4\u00b019' / Pisces 4\u00b019'", note: 'Analytical communication balanced with big-picture vision.' },
       { cat: 'houses', title: '4th & 10th House Axis', detail: "Libra 3\u00b047' / Aries 3\u00b047'", note: 'Home foundation supporting bold, visible career authority.' },
       { cat: 'houses', title: '5th & 11th House Axis', detail: "Scorpio 10\u00b001' / Taurus 10\u00b001'", note: 'Deep creative drive meeting durable community & network gains.' },
@@ -1585,18 +1676,18 @@
       { planet: 'Saturn', tone: 'structure, discipline & deep cleanup' }
     ];
     const HOUSE_DAILY_GUIDANCE = [
-      { house: 10, pro: 'Lead visibly today-stakeholders respond well to crisp ownership and decisive framing.', personal: 'Protect your posture and confidence; channel ambition into one priority.' },
-      { house: 11, pro: 'Collaborate with allies, gather cross-functional feedback, and refine long-range roadmaps.', personal: 'Check in with a friend who energizes your bigger vision.' },
-      { house: 12, pro: "Work quietly behind the scenes-audit data, clear inbox debt, and prep tomorrow's moves.", personal: 'Guard extra sleep and screen-free downtime; your intuition is loud today.' },
-      { house: 1, pro: 'Your personal presence carries extra weight-great day to present or set the tone directly.', personal: 'Follow your gut and prioritize comfort, hydration, and self-respect.' },
-      { house: 2, pro: 'Focus on margin, pricing, budget efficiency, and demonstrating tangible business ROI.', personal: 'Keep spending intentional; enjoy simple, high-quality comforts.' },
-      { house: 3, pro: 'Knock out emails, docs, specs, and local logistics-your mind moves fast and cleanly.', personal: 'Take a short walk or switch scenery to spark fresh clarity.' },
-      { house: 4, pro: 'Strengthen operational foundations and check whether work pace is truly sustainable.', personal: 'Invest in your home sanctuary, meal prep, or family warmth.' },
-      { house: 5, pro: 'Bring bold creative energy to a problem-standout ideas come from thinking originally.', personal: 'Make room for genuine joy, play, or a passion project tonight.' },
-      { house: 6, pro: 'Optimize daily workflows, prune redundant meetings, and tighten checklists.', personal: 'Anchor the day with movement, clean nutrition, and steady rhythm.' },
-      { house: 7, pro: 'Align expectations with key partners, clients, or teammates through calm negotiation.', personal: 'Listen closely to someone you value; balance giving and receiving.' },
-      { house: 8, pro: 'Review shared resources, vendor contracts, analytics, or root-cause efficiency leaks.', personal: 'Clear out lingering obligations so your mind feels lighter.' },
-      { house: 9, pro: 'Zoom out to verify your tactical work serves the bigger Q1-Q4 trajectory.', personal: 'Read, explore a new perspective, or recharge through curiosity.' }
+      { house: 10, pro: 'Lead visibly today-stakeholders respond well to crisp ownership and decisive framing.', canna: 'Spotlight your founder brand vision—refine how you present your CannaWellness Center legacy.', personal: 'Protect your posture and confidence; channel ambition into one priority.' },
+      { house: 11, pro: 'Collaborate with allies, gather cross-functional feedback, and refine long-range roadmaps.', canna: 'Tap your 11H network for warm introductions to angel investors and wellness community allies.', personal: 'Check in with a friend who energizes your bigger vision.' },
+      { house: 12, pro: "Work quietly behind the scenes-audit data, clear inbox debt, and prep tomorrow's moves.", canna: 'Reflect quietly on competitor positioning and protect confidential deal terms.', personal: 'Guard extra sleep and screen-free downtime; your intuition is loud today.' },
+      { house: 1, pro: 'Your personal presence carries extra weight-great day to present or set the tone directly.', canna: 'Trust your gut on prospective partners—lead from authentic founder presence.', personal: 'Follow your gut and prioritize comfort, hydration, and self-respect.' },
+      { house: 2, pro: 'Focus on margin, pricing, budget efficiency, and demonstrating tangible business ROI.', canna: 'Review startup capital, dispensary margins, and membership pricing tiers.', personal: 'Keep spending intentional; enjoy simple, high-quality comforts.' },
+      { house: 3, pro: 'Knock out emails, docs, specs, and local logistics-your mind moves fast and cleanly.', canna: 'Send investor follow-ups, polish executive summaries, or research local zoning.', personal: 'Take a short walk or switch scenery to spark fresh clarity.' },
+      { house: 4, pro: 'Strengthen operational foundations and check whether work pace is truly sustainable.', canna: 'Visualize the calming sanctuary layout and community roots of your wellness center.', personal: 'Invest in your home sanctuary, meal prep, or family warmth.' },
+      { house: 5, pro: 'Bring bold creative energy to a problem-standout ideas come from thinking originally.', canna: 'Brainstorm signature experiences, events, or branding that make your dispensary unforgettable.', personal: 'Make room for genuine joy, play, or a passion project tonight.' },
+      { house: 6, pro: 'Optimize daily workflows, prune redundant meetings, and tighten checklists.', canna: 'Tighten compliance SOPs, licensing checklists, and 2028 operational workflows.', personal: 'Anchor the day with movement, clean nutrition, and steady rhythm.' },
+      { house: 7, pro: 'Align expectations with key partners, clients, or teammates through calm negotiation.', canna: 'Prime day for 1:1 business partner chats, vetting co-founders, or reviewing contract terms.', personal: 'Listen closely to someone you value; balance giving and receiving.' },
+      { house: 8, pro: 'Review shared resources, vendor contracts, analytics, or root-cause efficiency leaks.', canna: 'Focus on angel-investor capital, equity splits, cap tables, and shared financing.', personal: 'Clear out lingering obligations so your mind feels lighter.' },
+      { house: 9, pro: 'Zoom out to verify your tactical work serves the bigger Q1-Q4 trajectory.', canna: 'Align your 2028 dispensary roadmap with macro wellness trends and long-term impact.', personal: 'Read, explore a new perspective, or recharge through curiosity.' }
     ];
 
     function getApproxMoonSignIndex(date) {
@@ -1634,10 +1725,11 @@
           `Lunar Phase: ${moonPhase} \u2022 Week ${weekNum} of ${MONTH_NAMES[month]}`
         ],
         natalHit: `Natal ${houseGuide.house}th House (${HOUSES_DATA[houseGuide.house - 1].title}) activated by the ${moonSign} Moon`,
-        cats: houseGuide.house === 10 || houseGuide.house === 6 ? ['career'] : (houseGuide.house === 2 || houseGuide.house === 8 ? ['money'] : ['personal']),
+        cats: houseGuide.house === 10 || houseGuide.house === 6 ? ['career'] : (houseGuide.house === 2 || houseGuide.house === 8 ? ['money'] : (houseGuide.house === 7 || houseGuide.house === 11 ? ['canna'] : ['personal'])),
         rating: moonPhase.includes('Full') || moonPhase.includes('New') ? 'Green Light' : (houseGuide.house === 12 ? 'Audit & Refine' : 'Green Light'),
-        intents: houseGuide.house === 2 || houseGuide.house === 8 ? ['financial_audits'] : (houseGuide.house === 12 || houseGuide.house === 4 ? ['rest_recharge'] : ['career_moves']),
+        intents: houseGuide.house === 2 || houseGuide.house === 8 ? ['financial_audits'] : (houseGuide.house === 7 || houseGuide.house === 11 ? ['canna_venture'] : (houseGuide.house === 12 || houseGuide.house === 4 ? ['rest_recharge'] : ['career_moves'])),
         pro: `${houseGuide.pro} (${meta.theme})`,
+        canna: houseGuide.canna,
         personal: houseGuide.personal
       };
     }
@@ -1701,8 +1793,11 @@
       // Category filter pills
       document.querySelectorAll('.cal-filter-btn').forEach((btn) => {
         const active = btn.dataset.filter === state.calFilter;
+        const isCanna = btn.dataset.filter === 'canna';
         btn.className = `cal-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all border ${
-          active ? 'bg-gold/20 text-gold-light border-gold/45' : 'bg-obsidian/50 text-slate-400 border-white/10 hover:text-slate-200'
+          active
+            ? (isCanna ? 'bg-teal-500/20 text-teal-300 border-teal-400/50' : 'bg-gold/20 text-gold-light border-gold/45')
+            : 'bg-obsidian/50 text-slate-400 border-white/10 hover:text-slate-200'
         }`;
       });
 
@@ -1746,7 +1841,7 @@
           cell.appendChild(label);
 
           const dotsRow = document.createElement('div');
-          dotsRow.className = 'flex items-center gap-1 mt-auto';
+          dotsRow.className = 'flex items-center gap-1 mt-auto flex-wrap';
           evt.cats.forEach((c) => {
             const dot = document.createElement('span');
             dot.className = `w-2 h-2 rounded-full dot-${c}`;
@@ -1847,7 +1942,7 @@
         const x2i = cx + innerR * Math.cos(sRad);
         const y2i = cy + innerR * Math.sin(sRad);
 
-        const isActive2027 = [2, 8, 10].includes(h.num);
+        const isActive2027 = [2, 7, 8, 10, 11].includes(h.num);
         const baseFill = isActive2027 ? 'rgba(212,175,55,0.10)' : 'rgba(13,17,34,0.82)';
 
         const d = `M ${x1o.toFixed(1)} ${y1o.toFixed(1)} A ${outerR} ${outerR} 0 0 0 ${x2o.toFixed(1)} ${y2o.toFixed(1)} L ${x1i.toFixed(1)} ${y1i.toFixed(1)} A ${innerR} ${innerR} 0 0 1 ${x2i.toFixed(1)} ${y2i.toFixed(1)} Z`;
@@ -1966,6 +2061,7 @@
     function renderDecisions() {
       const intentLabels = {
         career_moves: 'Career Moves',
+        canna_venture: 'CannaWellness / Investors',
         financial_audits: 'Financial Audits',
         high_stakes: 'High-Stakes Meetings',
         rest_recharge: 'Rest & Recharge',
@@ -1974,8 +2070,11 @@
 
       document.querySelectorAll('.intent-btn').forEach((btn) => {
         const active = btn.dataset.intent === state.activeIntent;
+        const isCanna = btn.dataset.intent === 'canna_venture';
         btn.className = `intent-btn px-4 py-2 rounded-full text-xs font-medium border transition-all ${
-          active ? 'bg-gold/20 text-gold-light border-gold/50' : 'bg-obsidian/60 text-slate-400 border-white/10 hover:text-white'
+          active
+            ? (isCanna ? 'bg-teal-500/20 text-teal-300 border-teal-400/50' : 'bg-gold/20 text-gold-light border-gold/50')
+            : 'bg-obsidian/60 text-slate-400 border-white/10 hover:text-white'
         }`;
       });
 
@@ -1989,14 +2088,15 @@
         const m = parseInt(mStr, 10) - 1;
         const d = parseInt(dStr, 10);
         const ev = KEY_EVENTS[k];
+        const summaryText = state.activeIntent === 'canna_venture' && ev.canna ? ev.canna : ev.pro;
         const card = document.createElement('button');
         card.type = 'button';
         card.className = 'w-full text-left glass-card glass-card-hover rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
         card.innerHTML = `
           <div>
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-gold-light">${MONTH_NAMES[m]} ${d}, ${y}</p>
+            <p class="text-[11px] font-semibold uppercase tracking-wider ${state.activeIntent === 'canna_venture' ? 'text-teal-300' : 'text-gold-light'}">${MONTH_NAMES[m]} ${d}, ${y}</p>
             <h4 class="font-serif text-lg text-white">${escapeHtml(ev.headline)}</h4>
-            <p class="text-xs text-slate-400 mt-0.5">${escapeHtml(ev.pro)}</p>
+            <p class="text-xs text-slate-400 mt-0.5">${escapeHtml(summaryText)}</p>
           </div>
           <span class="shrink-0 text-[10px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full ${getRatingClasses(ev.rating)}">${escapeHtml(ev.rating)}</span>
         `;
@@ -2075,6 +2175,7 @@
       document.getElementById('drawerNatalHit').textContent = data.natalHit;
       document.getElementById('drawerProGuidance').textContent = data.pro;
       document.getElementById('drawerPersonalGuidance').textContent = data.personal;
+      document.getElementById('drawerCannaGuidance').textContent = data.canna || 'Reflect on how today supports your 2028 CannaWellness Center & Dispensary vision.';
 
       const existing = state.notes[data.key] || '';
       document.getElementById('drawerNoteInput').value = existing;
