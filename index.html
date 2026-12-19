@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#070913" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>The 2027 Astro Bible — Personalized Celestial Almanac</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel, Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#070913',
+            midnight: '#0d1122',
+            celestial: '#141a33',
+            gold: {
+              DEFAULT: '#d4af37',
+              light: '#e8c97a',
+              dim: '#9a7d28',
+            },
+            emeraldAstro: '#10b981',
+            violetAstro: '#8b5cf6',
+            roseAstro: '#f43f5e',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #070913;
+      --bg-midnight: #0d1122;
+      --gold: #d4af37;
+      --gold-light: #e8c97a;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: #e2e8f0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Animated subtle starfield & celestial nebula */
+    .starfield-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(ellipse at 15% 10%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+        radial-gradient(ellipse at 85% 25%, rgba(139, 92, 246, 0.09) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 90%, rgba(16, 185, 129, 0.06) 0%, transparent 55%),
+        linear-gradient(180deg, #070913 0%, #0b0f20 50%, #070913 100%);
+    }
+
+    #starCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Frosted glassmorphism cards */
+    .glass-card {
+      background: rgba(13, 17, 34, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .glass-card-hover {
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .glass-card-hover:hover {
+      border-color: rgba(232, 201, 122, 0.42);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), 0 0 18px rgba(212, 175, 55, 0.08);
+    }
+
+    /* Glowing indicator dots */
+    .dot-career {
+      background: #e8c97a;
+      box-shadow: 0 0 8px rgba(232, 201, 122, 0.85);
+    }
+    .dot-money {
+      background: #34d399;
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
+    }
+    .dot-retro {
+      background: #a78bfa;
+      box-shadow: 0 0 8px rgba(167, 139, 250, 0.85);
+    }
+    .dot-personal {
+      background: #fb7185;
+      box-shadow: 0 0 8px rgba(251, 113, 133, 0.85);
+    }
+
+    /* Gold shimmer text */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #f3dc9a 0%, #d4af37 50%, #a98625 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(7, 9, 19, 0.8);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.3);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(212, 175, 55, 0.55);
+    }
+
+    /* Slide-over drawer transitions */
+    .drawer-backdrop {
+      transition: opacity 0.28s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Subtle pulse for peak days */
+    @keyframes gentlePulse {
+      0%, 100% { box-shadow: inset 0 0 0 1px rgba(232, 201, 122, 0.55), 0 0 14px rgba(212, 175, 55, 0.16); }
+      50% { box-shadow: inset 0 0 0 1px rgba(232, 201, 122, 0.85), 0 0 22px rgba(212, 175, 55, 0.3); }
+    }
+    .peak-day-ring {
+      animation: gentlePulse 3.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="selection:bg-gold/30 selection:text-gold-light">
+
+  <!-- Ambient Starfield Background -->
+  <div class="starfield-bg"></div>
+  <canvas id="starCanvas"></canvas>
+
+  <!-- Toast Notification (replaces alert/confirm) -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 transition-all duration-300 -translate-y-2">
+    <div class="glass-card px-5 py-2.5 rounded-full border border-gold/40 text-sm text-gold-light flex items-center gap-2 shadow-2xl">
+      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+      <span id="toastMsg">Saved</span>
+    </div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 glass-card border-x-0 border-t-0 border-b border-gold/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-gold/25 to-violetAstro/20 border border-gold/40 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-gold-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="truncate">
+          <h1 class="font-display text-sm sm:text-base tracking-wider text-gold-gradient font-semibold truncate">THE 2027 ASTRO BIBLE</h1>
+          <p class="text-[11px] text-slate-400 tracking-wide truncate">Taurus Sun • Cancer Rising &amp; Moon • Aries MC</p>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-1 bg-obsidian/50 p-1 rounded-full border border-gold/15">
+        <button data-tab="calendar" class="nav-btn px-4 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all">Calendar</button>
+        <button data-tab="roadmap" class="nav-btn px-4 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all">2027 Roadmap</button>
+        <button data-tab="blueprint" class="nav-btn px-4 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all">Natal Blueprint</button>
+        <button data-tab="decisions" class="nav-btn px-4 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all">Decision Filter &amp; Log</button>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        <button id="jumpPeakBtn" class="px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-medium bg-gold/15 hover:bg-gold/25 text-gold-light border border-gold/35 transition-all flex items-center gap-1.5 whitespace-nowrap">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          <span class="hidden sm:inline">Key Peak</span>
+          <span class="sm:hidden">Peak</span>
+        </button>
+        <button id="exportNotesBtn" title="Export Personal Notes" class="p-2 rounded-full bg-obsidian/60 hover:bg-gold/15 text-slate-300 hover:text-gold-light border border-white/10 transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-28 md:pb-12">
+
+    <!-- ==================== VIEW 1: CALENDAR ==================== -->
+    <section id="view-calendar" class="view-section space-y-5">
+      <!-- Intro Banner -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.22em] text-gold-light/90 font-semibold mb-1">2027 Strategic Almanac • Grand Junction, CO (MST)</p>
+          <h2 class="font-serif text-2xl sm:text-3xl text-white leading-tight">Navigate your year with precision—<span class="italic text-gold-light">day by day</span>.</h2>
+          <p class="text-xs sm:text-sm text-slate-300/90 mt-1 max-w-2xl">Every date in 2027 is mapped to your natal chart. Glowing dots mark major career, money, eclipse/retrograde, and personal activations. Tap any day to open its tactical briefing and save private notes.</p>
+        </div>
+        <!-- Color Legend -->
+        <div class="flex flex-wrap gap-2 text-[11px] text-slate-300 shrink-0">
+          <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-obsidian/60 border border-white/10"><span class="w-2 h-2 rounded-full dot-career"></span>Career / 10H</span>
+          <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-obsidian/60 border border-white/10"><span class="w-2 h-2 rounded-full dot-money"></span>Money / 2H &amp; 8H</span>
+          <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-obsidian/60 border border-white/10"><span class="w-2 h-2 rounded-full dot-retro"></span>Eclipse / Rx</span>
+          <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-obsidian/60 border border-white/10"><span class="w-2 h-2 rounded-full dot-personal"></span>Personal / Moon</span>
+        </div>
+      </div>
+
+      <!-- Month Navigator & Filter Bar -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <!-- Month Switcher -->
+        <div class="flex items-center justify-between md:justify-start gap-2 glass-card rounded-full px-2 py-1.5">
+          <button id="prevMonthBtn" class="p-2 rounded-full hover:bg-white/10 text-slate-300 hover:text-gold-light transition-colors" aria-label="Previous Month">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <div class="text-center min-w-[170px] sm:min-w-[200px]">
+            <h3 id="calendarMonthLabel" class="font-display text-sm sm:text-base text-gold-light tracking-wider font-semibold">JANUARY 2027</h3>
+            <p id="calendarMonthTheme" class="text-[10px] text-slate-400 tracking-wide">Audit &amp; Rapid Diagnosis</p>
+          </div>
+          <button id="nextMonthBtn" class="p-2 rounded-full hover:bg-white/10 text-slate-300 hover:text-gold-light transition-colors" aria-label="Next Month">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
+          <button data-filter="all" class="cal-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all">All</button>
+          <button data-filter="career" class="cal-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all">Career</button>
+          <button data-filter="money" class="cal-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all">Money</button>
+          <button data-filter="retro" class="cal-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all">Retro / Eclipse</button>
+          <button data-filter="personal" class="cal-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all">Personal</button>
+        </div>
+      </div>
+
+      <!-- Calendar Grid -->
+      <div class="glass-card rounded-2xl p-3 sm:p-5">
+        <!-- Weekday Headers -->
+        <div class="grid grid-cols-7 gap-1 sm:gap-2 mb-2 text-center">
+          <div class="text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-slate-400 py-1">Sun</div>
+          <div class="text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-slate-400 py-1">Mon</div>
+          <div class="text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-slate-400 py-1">Tue</div>
+          <div class="text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-slate-400 py-1">Wed</div>
+          <div class="text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-slate-400 py-1">Thu</div>
+          <div class="text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-slate-400 py-1">Fri</div>
+          <div class="text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-slate-400 py-1">Sat</div>
+        </div>
+        <!-- Days Container -->
+        <div id="calendarGrid" class="grid grid-cols-7 gap-1.5 sm:gap-2.5"></div>
+      </div>
+
+      <!-- Month Highlights Strip -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h4 class="font-display text-xs sm:text-sm tracking-widest text-gold-light uppercase">This Month's Defining Transits</h4>
+          <span id="monthEventCount" class="text-[11px] text-slate-400"></span>
+        </div>
+        <div id="monthHighlightsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: 2027 ROADMAP ==================== -->
+    <section id="view-roadmap" class="view-section hidden space-y-6">
+      <div class="glass-card rounded-2xl p-5 sm:p-7">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-gold-light/90 font-semibold mb-1">Strategic Career Arc</p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-white">Your 2027 Inflection Points</h2>
+        <p class="text-sm text-slate-300 mt-2 max-w-3xl">Engineered around your January 2027 new role and proof-of-concept window. Q1 favors bold auditing, fixing bottlenecks, and establishing authority under Mars Retrograde and Saturn in Aries. April onward unlocks direct external momentum as Mars and Jupiter turn direct.</p>
+      </div>
+
+      <div id="roadmapTimeline" class="relative space-y-4 before:absolute before:left-4 sm:before:left-6 before:top-3 before:bottom-3 before:w-px before:bg-gradient-to-b before:from-gold/60 before:via-violetAstro/40 before:to-emeraldAstro/40"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: NATAL BLUEPRINT ==================== -->
+    <section id="view-blueprint" class="view-section hidden space-y-5">
+      <div class="glass-card rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.22em] text-gold-light/90 font-semibold mb-1">Reference Archive</p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-white">My Natal Blueprint</h2>
+          <p class="text-sm text-slate-300 mt-1">All placements, house cusps, and signature natal aspects in one searchable vault.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
+          <input id="natalSearch" type="text" placeholder="Search planet, sign, house..." class="bg-obsidian/70 border border-gold/25 rounded-full px-4 py-2 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-gold/60 w-full sm:w-56" />
+          <div class="flex gap-1 bg-obsidian/50 p-1 rounded-full border border-white/10 overflow-x-auto">
+            <button data-bp-cat="all" class="bp-cat-btn px-3 py-1 rounded-full text-[11px] font-medium whitespace-nowrap">All</button>
+            <button data-bp-cat="personal" class="bp-cat-btn px-3 py-1 rounded-full text-[11px] font-medium whitespace-nowrap">Personal</button>
+            <button data-bp-cat="outer" class="bp-cat-btn px-3 py-1 rounded-full text-[11px] font-medium whitespace-nowrap">Social/Outer</button>
+            <button data-bp-cat="angles" class="bp-cat-btn px-3 py-1 rounded-full text-[11px] font-medium whitespace-nowrap">Angles &amp; Points</button>
+            <button data-bp-cat="houses" class="bp-cat-btn px-3 py-1 rounded-full text-[11px] font-medium whitespace-nowrap">Houses</button>
+            <button data-bp-cat="aspects" class="bp-cat-btn px-3 py-1 rounded-full text-[11px] font-medium whitespace-nowrap">Aspects</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="blueprintGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: DECISION FILTER & JOURNAL ==================== -->
+    <section id="view-decisions" class="view-section hidden space-y-6">
+      <div class="glass-card rounded-2xl p-5 sm:p-6">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-gold-light/90 font-semibold mb-1">Strategic Timing &amp; Wins Log</p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-white">Decision Filter &amp; Journal</h2>
+        <p class="text-sm text-slate-300 mt-1 max-w-2xl">Filter the entire 2027 calendar by your exact intent, or review every reflection, outcome, and win you've logged across the year (saved locally on your device).</p>
+
+        <!-- Intent Filter Buttons -->
+        <div class="flex flex-wrap gap-2 mt-4">
+          <button data-intent="career_moves" class="intent-btn px-4 py-2 rounded-full text-xs font-medium border transition-all">Career Moves</button>
+          <button data-intent="financial_audits" class="intent-btn px-4 py-2 rounded-full text-xs font-medium border transition-all">Financial Audits</button>
+          <button data-intent="high_stakes" class="intent-btn px-4 py-2 rounded-full text-xs font-medium border transition-all">High-Stakes Meetings</button>
+          <button data-intent="rest_recharge" class="intent-btn px-4 py-2 rounded-full text-xs font-medium border transition-all">Rest &amp; Recharge</button>
+          <button data-intent="eclipses_rx" class="intent-btn px-4 py-2 rounded-full text-xs font-medium border transition-all">Eclipses &amp; Retrogrades</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Filtered Dates List -->
+        <div class="lg:col-span-2 space-y-3">
+          <h3 id="intentResultsTitle" class="font-display text-xs tracking-widest text-gold-light uppercase px-1">Recommended 2027 Windows</h3>
+          <div id="intentResultsList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Personal Saved Notes Log -->
+        <div class="glass-card rounded-2xl p-4 sm:p-5 h-fit space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-xs tracking-widest text-gold-light uppercase">Saved Journal Entries</h3>
+            <span id="savedNotesCount" class="text-[11px] text-slate-400">0 entries</span>
+          </div>
+          <div id="savedNotesList" class="space-y-2.5 max-h-[520px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Tab Bar -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-30 glass-card border-x-0 border-b-0 border-t border-gold/20 px-2 pb-safe">
+    <div class="grid grid-cols-4 h-16 items-center">
+      <button data-tab="calendar" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 py-2 text-slate-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" stroke-width="1.7"/><path d="M16 2v4M8 2v4M3 10h18" stroke-width="1.7"/></svg>
+        <span class="text-[10px] font-medium">Calendar</span>
+      </button>
+      <button data-tab="roadmap" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 py-2 text-slate-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        <span class="text-[10px] font-medium">Roadmap</span>
+      </button>
+      <button data-tab="blueprint" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 py-2 text-slate-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="1.7"/><path d="M12 3v18M3 12h18" stroke-width="1.3"/></svg>
+        <span class="text-[10px] font-medium">Blueprint</span>
+      </button>
+      <button data-tab="decisions" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 py-2 text-slate-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span class="text-[10px] font-medium">Journal</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Slide-Over Day Detail Drawer -->
+  <div id="dayDrawer" class="fixed inset-0 z-50 pointer-events-none">
+    <div id="drawerBackdrop" class="drawer-backdrop absolute inset-0 bg-black/70 backdrop-blur-sm opacity-0"></div>
+    <aside id="drawerPanel" class="drawer-panel absolute right-0 top-0 bottom-0 w-full max-w-lg bg-[#0b0f20] border-l border-gold/25 shadow-2xl translate-x-full flex flex-col">
+      <!-- Drawer Header -->
+      <div class="p-5 border-b border-gold/15 flex items-start justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 mb-1.5">
+            <span id="drawerRatingBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider"></span>
+            <span id="drawerMoonPhase" class="text-[11px] text-slate-400"></span>
+          </div>
+          <h3 id="drawerDateTitle" class="font-display text-lg sm:text-xl text-gold-light tracking-wide"></h3>
+          <p id="drawerHeadline" class="font-serif text-lg text-white italic leading-snug mt-0.5"></p>
+        </div>
+        <button id="closeDrawerBtn" class="p-2 rounded-full bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white transition-colors shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Drawer Body -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+        <!-- Transits & Natal Hit -->
+        <div class="space-y-2.5">
+          <h4 class="text-[11px] uppercase tracking-[0.2em] text-gold-light/85 font-semibold">Active Transits &amp; Timing (MST)</h4>
+          <div id="drawerTransits" class="glass-card rounded-xl p-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed space-y-1.5"></div>
+        </div>
+
+        <div class="space-y-2.5">
+          <h4 class="text-[11px] uppercase tracking-[0.2em] text-gold-light/85 font-semibold">Natal Chart Activation</h4>
+          <div id="drawerNatalHit" class="glass-card rounded-xl p-3.5 text-xs sm:text-sm text-slate-200 border-l-2 border-l-gold"></div>
+        </div>
+
+        <!-- Split Guidance -->
+        <div class="grid grid-cols-1 gap-3">
+          <div class="glass-card rounded-xl p-4 border-l-2 border-l-gold-light">
+            <div class="flex items-center gap-2 mb-1.5">
+              <svg class="w-4 h-4 text-gold-light" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-gold-light">Professional &amp; New Role Strategy</h4>
+            </div>
+            <p id="drawerProGuidance" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+          </div>
+
+          <div class="glass-card rounded-xl p-4 border-l-2 border-l-roseAstro">
+            <div class="flex items-center gap-2 mb-1.5">
+              <svg class="w-4 h-4 text-roseAstro" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-rose-300">Personal &amp; Energy Timing</h4>
+            </div>
+            <p id="drawerPersonalGuidance" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Personal Note Journal -->
+        <div class="space-y-2.5 pt-2 border-t border-white/10">
+          <div class="flex items-center justify-between">
+            <h4 class="text-[11px] uppercase tracking-[0.2em] text-gold-light/85 font-semibold">My Daily Log &amp; Wins</h4>
+            <span id="noteStatus" class="text-[10px] text-emerald-400"></span>
+          </div>
+          <textarea id="drawerNoteInput" rows="4" placeholder="Record outcomes, ideas, meetings, or intuition for this day..." class="w-full bg-obsidian/80 border border-gold/25 rounded-xl p-3 text-xs sm:text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-gold/60 resize-none"></textarea>
+          <div class="flex items-center justify-between gap-2">
+            <button id="deleteNoteBtn" class="px-3 py-1.5 rounded-full text-xs text-rose-300 hover:bg-rose-500/15 transition-colors hidden">Clear Note</button>
+            <button id="saveNoteBtn" class="ml-auto px-5 py-2 rounded-full text-xs font-semibold bg-gradient-to-r from-gold to-gold-light text-obsidian hover:brightness-110 transition-all shadow-lg">Save to Astro Bible</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. ANIMATED STARFIELD BACKGROUND
+    ===================================================================== */
+    (function initStarfield() {
+      const canvas = document.getElementById('starCanvas');
+      const ctx = canvas.getContext('2d');
+      let stars = [];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        stars = Array.from({ length: Math.min(130, Math.floor((canvas.width * canvas.height) / 11000)) }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.3 + 0.25,
+          a: Math.random() * 0.7 + 0.15,
+          d: (Math.random() * 0.008 + 0.002) * (Math.random() < 0.5 ? 1 : -1)
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const s of stars) {
+          s.a += s.d;
+          if (s.a > 0.9 || s.a < 0.12) s.d *= -1;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(232, 201, 122, ${s.a.toFixed(2)})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', resize);
+      window.addEventListener('load', () => {
+        resize();
+        draw();
+      });
+    })();
+
+    /* =====================================================================
+       2. CORE DATA: MONTHLY THEMES & MAJOR 2027 TRANSITS (TAILORED)
+    ===================================================================== */
+    const MONTH_NAMES = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+
+    const MONTH_META = [
+      { theme: 'Audit, Architecture & Rapid Diagnosis', backdrop: 'Mars stations Rx (Jan 10) in Virgo trining your natal Mercury; Saturn closes in on your Aries North Node (Jan 27–28).', proBase: 'Prioritize diagnosing inefficiencies, killing low-ROI friction, and establishing clear operational baselines in your new role.', personalBase: 'Guard evening downtime as your nervous system adapts to a new rhythm and higher responsibility.' },
+      { theme: 'Eclipse Reset & Triple Retrograde Audit', backdrop: 'Solar Eclipse in Aqu (Feb 6), Mercury Rx (Feb 9–Mar 3), & Lunar Eclipse in Vir (Feb 20) hit your 2nd/8th money axis.', proBase: 'Renegotiate budgets, audit software/vendors, and refine pricing or resource allocation. Avoid rushed public launches.', personalBase: 'Simplify commitments and double-check travel/logistical details during the Mercury retrograde bottleneck.' },
+      { theme: 'The 2027 Career Super-Peak', backdrop: 'Saturn conjuncts your Venus (Mar 13) & Jupiter (Mar 16–17) as Neptune crosses your exact Aries Midheaven (Mar 16).', proBase: 'Lock in proof-of-concept wins, formalize long-term processes, and claim visible authority. Your Q1 decisions crystallize here.', personalBase: 'Stay grounded through a rare calling shift—let outdated career identities fall away cleanly.' },
+      { theme: 'Direct Momentum & Scaling Green Light', backdrop: 'Mars turns direct (Apr 1), Jupiter trines Saturn (Apr 3), and Jupiter stations direct (Apr 12) in your 2nd House.', proBase: 'The brakes come off. Execute external launches, pitch expansion, and scale the initiatives you proved in Q1.', personalBase: 'Celebrate measurable wins and let your energy flow outward into confident momentum.' },
+      { theme: 'Taurus Solar Return & Core Consolidation', backdrop: 'Sun illuminates your 11th House (Mercury & Sun returns in Taurus), syncing your network with your new status.', proBase: 'Leverage strategic allies, cross-functional stakeholders, and long-term roadmap planning.', personalBase: 'Honor your Taurus Solar Return with tactile comfort, rest, and deliberate intention setting for your new year.' },
+      { theme: 'Behind-the-Scenes Optimization', backdrop: 'Sun transits your 12th House (Gemini), activating your natal Mars/Chiron axis before Cancer season.', proBase: 'Work quietly on Q3 strategy, clear mental clutter, and mentor or delegate behind the scenes.', personalBase: 'Prioritize sleep, solitude, and subconscious recovery ahead of your July rising-sign reset.' },
+      { theme: 'Cancer Rising Renewal & Mid-Year Review', backdrop: 'Sun crosses your Cancer Ascendant (20°46\') & 1st House Moon (28°17\'); mid-year financial and personal alignment.', proBase: 'Step forward personally as the face of your results. Conduct a clean half-year ROI review.', personalBase: 'Peak personal vitality and intuition—trust your gut in one-on-one relationships and self-care.' },
+      { theme: 'August Eclipses & Value Realignment', backdrop: 'Summer eclipse corridor lights up your 2nd/8th & 10th/4th growth themes, pushing resource upgrades.', proBase: 'Audit compensation, team bandwidth, and Q4 deliverables. Trim scope creep decisively.', personalBase: 'Keep home and family anchors steady while external shifts unfold at work.' },
+      { theme: 'Operational Mastery & Precision', backdrop: 'Virgo season activates your 3rd House communication hub with crisp Earth trines to your Taurus planets.', proBase: 'Deliver tight reporting, clean up documentation, and sharpen messaging for leadership reviews.', personalBase: 'Re-establish healthy autumn fitness, meal, and sleep routines.' },
+      { theme: 'Partnership & Foundation Calibration', backdrop: 'Libra season highlights your 4th House IC & Part of Fortune opposite your Aries 10th House.', proBase: 'Balance bold Q4 targets with sustainable team pacing and key stakeholder diplomacy.', personalBase: 'Invest in your home sanctuary so you can stay resilient during year-end pushes.' },
+      { theme: 'Deep Strategic Leverage', backdrop: 'Scorpio season illuminates your 5th House and conjuncts natal Pluto (8°26\' Sco) opposite Taurus Sun/Mercury.', proBase: 'Focus on high-leverage, transformative projects and creative breakthroughs with real revenue impact.', personalBase: 'Make room for passion, intimacy, and honest emotional clarity.' },
+      { theme: 'Year-End Authority & Harvest', backdrop: 'Sagittarius–Capricorn transit crosses your 6th House Saturn/Uranus/Neptune before resetting for 2028.', proBase: 'Document your full 2027 wins, solidify next year\'s budget, and set Q1 2028 priorities cleanly.', personalBase: 'Close the year with pride, deliberate rest, and your annual holiday Lunar Return recharge.' }
+    ];
+
+    // Key specific transit events keyed by YYYY-MM-DD
+    const KEY_EVENTS = {
+      '2027-01-03': {
+        headline: 'Workflow Breakthrough & Margin Insight',
+        transits: ['Jupiter Rx (26°16\' Leo) trine Natal Uranus (26°16\' Sag) — 11:15 AM MST'],
+        natalHit: '2nd House (Income) harmonizing with 6th House (Daily Systems)',
+        cats: ['money', 'career'],
+        rating: 'Green Light',
+        intents: ['financial_audits', 'career_moves'],
+        pro: 'Spot a smart automation, process shortcut, or pricing adjustment right before diving deep into your new role. Small operational tweaks yield outsized margin gains.',
+        personal: 'Stay open to unconventional ideas that free up your weekly schedule.'
+      },
+      '2027-01-07': {
+        headline: '6th House Operational Reset',
+        transits: ['New Moon in Capricorn 17°18\' — 01:24 PM MST'],
+        natalHit: '6th House of Daily Work, Health & Workflows',
+        cats: ['career', 'personal'],
+        rating: 'Green Light',
+        intents: ['career_moves', 'rest_recharge'],
+        pro: 'Set crisp 90-day operational KPIs for your new role. Build sustainable systems before Mars slows external speed on Jan 10.',
+        personal: 'Lock in one realistic health or morning-routine anchor for Q1.'
+      },
+      '2027-01-10': {
+        headline: 'Mars Stations Retrograde on Your Natal Mercury',
+        transits: ['Mars Stations Rx at 10°26\' Virgo — 06:42 AM MST (Exact trine to Natal Mercury 10°27\' Taurus)'],
+        natalHit: '10th House Ruler activating 3rd/11th House Strategy Axis',
+        cats: ['retro', 'career'],
+        rating: 'Audit & Refine',
+        intents: ['eclipses_rx', 'financial_audits', 'career_moves'],
+        peak: true,
+        pro: 'Your x-ray vision peaks today. Pivot from rushing new launches to ruthless turnaround work: diagnose bottlenecks, audit proposals, and sharpen deliverables.',
+        personal: 'Channel mental intensity into writing, planning, and calm clarity rather than impatience.'
+      },
+      '2027-01-27': {
+        headline: 'Saturn Conjunct Natal North Node (Eve)',
+        transits: ['Saturn approaches 9°56\' Aries — Late Evening MST'],
+        natalHit: '10th House (Career & Public Authority)',
+        cats: ['career'],
+        rating: 'Power Peak',
+        intents: ['career_moves', 'high_stakes'],
+        pro: 'Prepare for a pivotal leadership conversation or ownership decision. Step up with calm, structured authority.',
+        personal: 'Notice where comfort has hit a ceiling—choose long-term substance over short-term ease.'
+      },
+      '2027-01-28': {
+        headline: 'Karmic Career Checkpoint: Saturn on North Node',
+        transits: ['Saturn (9°56\' Aries) EXACT conjunct Natal North Node (9°56\' Aries) — 04:18 PM MST'],
+        natalHit: '10th House North Node — Life Direction & Authority',
+        cats: ['career'],
+        rating: 'Power Peak',
+        intents: ['career_moves', 'high_stakes'],
+        peak: true,
+        pro: 'A defining 2027 career checkpoint. Claim ownership of the role\'s hardest problems and present concrete, accountable solutions. Leadership is paying close attention.',
+        personal: 'Ground your nerves with steady breathing and clear boundaries—this is earned maturity.'
+      },
+      '2027-02-03': {
+        headline: 'Diplomatic Smoothness in the Workplace',
+        transits: ['Venus enters Capricorn — 08:10 AM MST'],
+        natalHit: 'Late 6th House approaching 7th House Partnerships',
+        cats: ['career', 'personal'],
+        rating: 'Green Light',
+        intents: ['high_stakes'],
+        pro: 'Use diplomacy and practical warmth to win over skeptical colleagues and align stakeholders before the eclipses hit.',
+        personal: 'Favor quality over quantity in social plans and spending.'
+      },
+      '2027-02-06': {
+        headline: 'Solar Eclipse: Shared Money & Leverage Reset',
+        transits: ['Annular Solar Eclipse at 17°38\' Aquarius — 08:56 AM MST'],
+        natalHit: '8th House (Taxes, Equity, Shared Budgets & Joint Resources)',
+        cats: ['retro', 'money'],
+        rating: 'Caution',
+        intents: ['eclipses_rx', 'financial_audits'],
+        peak: true,
+        pro: 'Opens a 6-month reset on shared finances, budgets, vendor contracts, or departmental resources. Renegotiate terms and uncover hidden leverage.',
+        personal: 'Emotional clarity arrives around joint obligations—release financial clutter cleanly.'
+      },
+      '2027-02-09': {
+        headline: 'Mercury Stations Retrograde (Triple Rx Begins)',
+        transits: ['Mercury Stations Rx at 5°59\' Pisces — 10:12 AM MST'],
+        natalHit: '9th House backing into 8th House (Aquarius)',
+        cats: ['retro'],
+        rating: 'Caution',
+        intents: ['eclipses_rx', 'financial_audits'],
+        pro: 'Mercury joins Mars and Jupiter retrograde. Expect delayed approvals, revised figures, and slower decision-makers. Double-check every contract and email.',
+        personal: 'Build extra buffer time into travel and tech backups through March 3.'
+      },
+      '2027-02-17': {
+        headline: 'Unexpected Scope or Expense Alert',
+        transits: ['Mars Rx (1°43\' Virgo) square Uranus (1°43\' Gemini) — 02:30 PM MST'],
+        natalHit: '2nd House Income vs. 11th House Tech/Groups',
+        cats: ['money', 'retro'],
+        rating: 'Caution',
+        intents: ['eclipses_rx', 'financial_audits'],
+        pro: 'Watch for sudden software/vendor costs or scope-creep friction with a group or client. Pause before reacting impulsively.',
+        personal: 'Step away from screens if tension spikes; flexibility wins today.'
+      },
+      '2027-02-20': {
+        headline: 'Lunar Eclipse: Cash-Flow & Margin Audit',
+        transits: ['Penumbral Lunar Eclipse at 2°05\' Virgo — 04:22 PM MST'],
+        natalHit: '2nd House Money Axis alongside Mars Retrograde',
+        cats: ['retro', 'money'],
+        rating: 'Audit & Refine',
+        intents: ['eclipses_rx', 'financial_audits'],
+        peak: true,
+        pro: 'Hard proof points surface around what is actually profitable versus what leaks margin. Make a bold cut to a wasteful recurring expense.',
+        personal: 'Release perfectionism and celebrate the concrete clarity you just gained.'
+      },
+      '2027-02-21': {
+        headline: 'Mars Backs into Leo: Pricing & Value Focus',
+        transits: ['Mars Rx re-enters Leo — 07:45 PM MST'],
+        natalHit: '2nd House (Personal Value, Pricing & Revenue)',
+        cats: ['money', 'retro'],
+        rating: 'Audit & Refine',
+        intents: ['financial_audits', 'eclipses_rx'],
+        pro: 'Shift from penny-pinching details to bold value framing, pricing strategy, and creative monetization.',
+        personal: 'Protect your creative spark and avoid underselling your talents.'
+      },
+      '2027-03-03': {
+        headline: 'Mercury Stations Direct: Bottleneck Clears',
+        transits: ['Mercury Stations Direct at 20°55\' Aquarius — 06:18 AM MST'],
+        natalHit: '8th House opposing retrograde Jupiter in 2nd House',
+        cats: ['retro', 'money'],
+        rating: 'Green Light',
+        intents: ['eclipses_rx', 'high_stakes', 'financial_audits'],
+        pro: 'Stalled invoices, tax questions, and paused approvals start moving again. Clear up any February miscommunications cleanly.',
+        personal: 'Exhale—mental fog begins lifting over the next 48 hours.'
+      },
+      '2027-03-13': {
+        headline: 'Saturn Conjunct Natal Venus: Formal Authority',
+        transits: ['Saturn (14°32\' Aries) EXACT conjunct Natal Venus (14°30\' Aries) — 09:05 AM MST'],
+        natalHit: '10th House Career, Reputation & Agreements',
+        cats: ['career', 'money'],
+        rating: 'Power Peak',
+        intents: ['career_moves', 'high_stakes'],
+        peak: true,
+        pro: 'Prime day to lock in a formal agreement, confirm realistic KPIs, or present a high-value creative/strategic win with financial backing.',
+        personal: 'Values-driven commitments feel deeply reassuring rather than restrictive.'
+      },
+      '2027-03-16': {
+        headline: 'Neptune Exact on Your Midheaven (Once in a Lifetime)',
+        transits: ['Neptune (3°47\' Aries) EXACT conjunct Natal MC (3°47\' Aries) — 01:40 PM MST'],
+        natalHit: 'Exact Midheaven (3°47\' Aries) — Calling & Public Legacy',
+        cats: ['career', 'personal'],
+        rating: 'Power Peak',
+        intents: ['career_moves', 'high_stakes'],
+        peak: true,
+        pro: 'A generational turning point for your public reputation. Align your role with authentic vision and impact—anything purely performative loses its pull.',
+        personal: 'Journal your intuition today; dreams and quiet insights carry real directional weight.'
+      },
+      '2027-03-17': {
+        headline: 'Saturn Conjunct Natal Jupiter: Disciplined Scaling',
+        transits: ['Saturn (14°58\' Aries) EXACT conjunct Natal Jupiter (14°58\' Aries) — 03:20 PM MST'],
+        natalHit: '10th House Expansion Meets Structure',
+        cats: ['career', 'money'],
+        rating: 'Power Peak',
+        intents: ['career_moves', 'high_stakes'],
+        peak: true,
+        pro: 'Your Q1 proof-of-concept milestone. Present hard evidence of what worked and put durable structure around the growth you want next.',
+        personal: 'Confidence peaks when backed by receipts—own your progress without rushing.'
+      },
+      '2027-03-20': {
+        headline: 'Spring Equinox: Aries Season Ignites Your 10H',
+        transits: ['Sun enters Aries — 02:24 PM MST'],
+        natalHit: 'Entering your 10th House of Visibility & Action',
+        cats: ['career'],
+        rating: 'Green Light',
+        intents: ['career_moves'],
+        pro: 'Fresh spotlight on your leadership trajectory. Start priming stakeholders for your April rollout.',
+        personal: 'Renewed vitality and clarity—shake off winter inertia.'
+      },
+      '2027-04-01': {
+        headline: 'Mars Stations Direct: Execution Green Light',
+        transits: ['Mars Stations Direct at ~21° Leo — 08:15 AM MST'],
+        natalHit: '10th House Ruler Direct in 2nd House (Income)',
+        cats: ['career', 'money'],
+        rating: 'Power Peak',
+        intents: ['career_moves', 'high_stakes'],
+        peak: true,
+        pro: 'The 12-week retrograde ends! Shift from internal auditing to full external execution, pitching, and scaling proven wins.',
+        personal: 'Physical drive and decisiveness snap back online—capitalize on the surge.'
+      },
+      '2027-04-03': {
+        headline: 'Jupiter Trine Saturn Exact: Built to Last',
+        transits: ['Jupiter (Leo, 2H) trine Saturn (Aries, 10H) — 11:02 AM MST'],
+        natalHit: 'Fire Trine Linking 2nd House Revenue & 10th House Authority',
+        cats: ['career', 'money'],
+        rating: 'Power Peak',
+        intents: ['career_moves', 'financial_audits', 'high_stakes'],
+        pro: 'One of the luckiest structural days of 2027. Ambition meets execution—ideal for big proposals, promotions, or scaling commitments.',
+        personal: 'Deep sense of steadiness and earned optimism.'
+      },
+      '2027-04-12': {
+        headline: 'Jupiter Stations Direct: Income Momentum Unlocked',
+        transits: ['Jupiter Stations Direct at ~17° Leo — 05:30 PM MST'],
+        natalHit: '2nd House (Personal Revenue, Value & Resources)',
+        cats: ['money', 'career'],
+        rating: 'Power Peak',
+        intents: ['financial_audits', 'career_moves'],
+        peak: true,
+        pro: 'Green light on revenue growth, pricing expansion, and financial confidence. Q1\'s audits begin compounding into visible payoff.',
+        personal: 'Generosity and optimism return—enjoy a meaningful reward for your discipline.'
+      },
+      '2027-05-04': {
+        headline: 'Your Taurus Solar Return Window',
+        transits: ['Sun conjunct Natal Sun (13°41\' Taurus) — 04:12 PM MST'],
+        natalHit: '11th House (Allies, Networks & Future Goals)',
+        cats: ['personal', 'career'],
+        rating: 'Green Light',
+        intents: ['rest_recharge', 'career_moves'],
+        peak: true,
+        pro: 'Reset your annual career intentions around the alliances and long-term goals that genuinely elevate you.',
+        personal: 'Celebrate yourself richly. Good food, beauty, and calm reflection recharge your batteries.'
+      },
+      '2027-07-13': {
+        headline: 'Sun Crosses Your Cancer Ascendant',
+        transits: ['Sun conjunct Natal ASC (20°46\' Cancer) — 09:40 AM MST'],
+        natalHit: '1st House Personal Vitality & Visibility',
+        cats: ['personal'],
+        rating: 'Green Light',
+        intents: ['rest_recharge', 'high_stakes'],
+        pro: 'Strong personal magnetism for presentations, interviews, and leading from the front.',
+        personal: 'You radiate authenticity—prioritize self-care and emotional honesty.'
+      },
+      '2027-08-02': {
+        headline: 'August Solar Eclipse Reset',
+        transits: ['Total Solar Eclipse in Leo — 04:05 AM MST'],
+        natalHit: '2nd House (Value, Pricing & Creative Output)',
+        cats: ['retro', 'money'],
+        rating: 'Audit & Refine',
+        intents: ['eclipses_rx', 'financial_audits'],
+        peak: true,
+        pro: 'A second-half revenue pivot. Double down on signature skills that differentiate your business results.',
+        personal: 'Let go of outdated money stories and step into bolder self-worth.'
+      },
+      '2027-08-17': {
+        headline: 'August Lunar Eclipse: Shared Boundaries',
+        transits: ['Lunar Eclipse in Aquarius — 01:15 AM MST'],
+        natalHit: '8th House (Shared Finances & Energy Exchanges)',
+        cats: ['retro', 'money'],
+        rating: 'Caution',
+        intents: ['eclipses_rx', 'financial_audits'],
+        pro: 'Finalize a lingering budget or team-resource agreement so Q4 runs lean and clean.',
+        personal: 'Release emotional obligations that drain more than they nourish.'
+      },
+      '2027-10-14': {
+        headline: 'Autumn Partnership & Balance Check',
+        transits: ['Sun activates Natal IC & Part of Fortune (Libra)'],
+        natalHit: '4th House Foundation vs. 10th House Ambition',
+        cats: ['personal', 'career'],
+        rating: 'Green Light',
+        intents: ['high_stakes', 'rest_recharge'],
+        pro: 'Ideal for stakeholder alignment and resetting Q4 expectations with calm diplomacy.',
+        personal: 'Invest in home comfort and quality time with people who ground you.'
+      },
+      '2027-11-01': {
+        headline: 'Pluto Activation: Deep Strategic Leverage',
+        transits: ['Sun conjunct Natal Pluto (8°26\' Scorpio) — 06:50 AM MST'],
+        natalHit: '4th/5th House Cusp opposing Taurus Sun/Mercury',
+        cats: ['career', 'personal'],
+        rating: 'Power Peak',
+        intents: ['high_stakes', 'career_moves'],
+        pro: 'Cut straight to the root of a stubborn Q4 challenge. Your persuasive power and focus are razor sharp.',
+        personal: 'Welcome emotional truth—deep conversations clear stale air.'
+      },
+      '2027-12-21': {
+        headline: 'Winter Solstice: 2027 Harvest & 2028 Setup',
+        transits: ['Sun enters Capricorn — 03:42 PM MST'],
+        natalHit: '6th House Daily Mastery',
+        cats: ['career', 'personal'],
+        rating: 'Green Light',
+        intents: ['rest_recharge', 'career_moves'],
+        pro: 'Compile your 2027 wins deck, lock in Q1 2028 operational priorities, and delegate cleanly before the holidays.',
+        personal: 'Slow down, honor how far you climbed this year, and step into restorative rest.'
+      }
+    };
+
+    /* =====================================================================
+       3. NATAL BLUEPRINT DATA
+    ===================================================================== */
+    const NATAL_DATA = [
+      { cat: 'personal', title: 'Sun in Taurus', detail: '13°41\' • 11th House', note: 'Grounded, strategic builder driven by tangible results and aligned networks.' },
+      { cat: 'personal', title: 'Moon in Cancer', detail: '28°17\' • 1st House', note: 'Deep emotional intelligence, sharp gut instincts, and protective presence.' },
+      { cat: 'personal', title: 'Mercury in Taurus', detail: '10°27\' • 11th House', note: 'Measured, practical thinker. Exact trine receiver of Jan 10 Mars Rx.' },
+      { cat: 'personal', title: 'Venus in Aries', detail: '14°30\' • 10th House', note: 'Bold, charismatic public style. Conjunct Saturn on March 13, 2027.' },
+      { cat: 'personal', title: 'Mars in Gemini', detail: '19°15\' • 12th House', note: 'Agile behind-the-scenes strategist; fast mental processing.' },
+      { cat: 'outer', title: 'Jupiter in Aries', detail: '14°58\' • 10th House', note: 'Executive growth instinct. Conjunct Saturn on March 16–17, 2027.' },
+      { cat: 'outer', title: 'Saturn Rx in Sagittarius', detail: '20°13\' • 6th House', note: 'High standards for daily systems, ethics, and operational efficiency.' },
+      { cat: 'outer', title: 'Uranus Rx in Sagittarius', detail: '26°16\' • 6th House', note: 'Innovator of workflows and tech; trined by Jupiter Rx Jan 3.' },
+      { cat: 'outer', title: 'Neptune Rx in Capricorn', detail: '7°50\' • 6th House', note: 'Intuitive sense for long-term structure and meaningful work.' },
+      { cat: 'outer', title: 'Pluto Rx in Scorpio', detail: '8°26\' • 4th House', note: 'Resilient inner core; turns crises into structural transformation.' },
+      { cat: 'angles', title: 'Ascendant (Rising)', detail: 'Cancer 20°46\'', note: 'Empathetic yet fiercely protective presence; rules your personal vitality.' },
+      { cat: 'angles', title: 'Midheaven (MC)', detail: 'Aries 3°47\'', note: 'Pioneering career calling. Exact Neptune conjunction on March 16, 2027.' },
+      { cat: 'angles', title: 'North Node Rx', detail: 'Aries 9°56\' • 10th House', note: 'Karmic pull toward bold leadership. Conjunct Saturn Jan 27–28, 2027.' },
+      { cat: 'angles', title: 'Chiron in Gemini', detail: '18°50\' • 12th House', note: 'Wisdom forged through speaking hidden truths and quiet mastery.' },
+      { cat: 'angles', title: 'Lilith in Cancer', detail: '18°09\' • 12th House', note: 'Unapologetic intuition and fierce emotional authenticity.' },
+      { cat: 'angles', title: 'Part of Fortune', detail: 'Libra 5°22\' • 4th House', note: 'Thrives when home life and partnerships stay balanced and harmonious.' },
+      { cat: 'angles', title: 'Vertex in Sagittarius', detail: '6°29\' • 5th House', note: 'Fated creative breakthroughs and expansive turning points.' },
+      { cat: 'houses', title: '1st & 7th House Axis', detail: 'Cancer 20°46\' / Cap 20°46\'', note: 'Self-leadership & intuition balanced with grounded partnerships.' },
+      { cat: 'houses', title: '2nd & 8th House Axis', detail: 'Leo 10°54\' / Aqu 10°54\'', note: 'Active 2027 eclipse axis: income, pricing, budgets & shared leverage.' },
+      { cat: 'houses', title: '3rd & 9th House Axis', detail: 'Virgo 4°19\' / Pisces 4°19\'', note: 'Analytical communication balanced with big-picture vision.' },
+      { cat: 'houses', title: '4th & 10th House Axis', detail: 'Libra 3°47\' / Aries 3°47\'', note: 'Home foundation supporting bold, visible career authority.' },
+      { cat: 'houses', title: '5th & 11th House Axis', detail: 'Scorpio 10°01\' / Taurus 10°01\'', note: 'Deep creative drive meeting durable community & network gains.' },
+      { cat: 'houses', title: '6th & 12th House Axis', detail: 'Sag 17°53\' / Gemini 17°53\'', note: 'High-output daily workflows anchored by restorative downtime.' },
+      { cat: 'aspects', title: 'Venus Conjunct Jupiter', detail: 'Orb 0°28\' (Applying)', note: 'Signature 10th House magnetism—natural goodwill & executive charm.' },
+      { cat: 'aspects', title: 'Sun Conjunct Mercury', detail: 'Orb 3°13\' (Applying)', note: 'Unified willpower and crisp, pragmatic communication.' },
+      { cat: 'aspects', title: 'Mars Opposition Saturn', detail: 'Orb 0°58\' (Applying)', note: 'High-discipline turnaround engine; thrives solving hard problems.' },
+      { cat: 'aspects', title: 'Chiron Conjunct Mars', detail: 'Orb 0°25\' (Separating)', note: 'Courageous instinct to heal broken systems and advocate clearly.' },
+      { cat: 'aspects', title: 'Neptune Sextile Pluto', detail: 'Orb 0°35\' (Applying)', note: 'Rare strategic intuition paired with psychological staying power.' }
+    ];
+
+    /* =====================================================================
+       4. APP STATE & LOCALSTORAGE HELPERS
+    ===================================================================== */
+    const STORAGE_KEY = 'astro_bible_2027_notes_v1';
+    let state = {
+      activeTab: 'calendar',
+      month: 0, // 0 = Jan 2027
+      calFilter: 'all',
+      bpCat: 'all',
+      bpSearch: '',
+      activeIntent: 'career_moves',
+      selectedDate: null,
+      notes: {}
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) state.notes = JSON.parse(saved);
+    } catch (e) {
+      state.notes = {};
+    }
+
+    function persistNotes() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.notes));
+      } catch (e) {
+        showToast('Storage full or unavailable');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-2');
+      }, 2200);
+    }
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+    function toDateKey(y, m, d) { return `${y}-${pad(m + 1)}-${pad(d)}`; }
+
+    // Approximate lunar phase label for daily richness
+    function getMoonPhaseLabel(date) {
+      const knownNew = new Date(Date.UTC(2027, 0, 7, 20, 24));
+      const diffDays = (date - knownNew) / 86400000;
+      const cycle = ((diffDays % 29.53) + 29.53) % 29.53;
+      if (cycle < 1.8) return 'New Moon';
+      if (cycle < 7.3) return 'Waxing Crescent';
+      if (cycle < 9.2) return 'First Quarter';
+      if (cycle < 14.2) return 'Waxing Gibbous';
+      if (cycle < 16.5) return 'Full Moon';
+      if (cycle < 22.1) return 'Waning Gibbous';
+      if (cycle < 24.0) return 'Last Quarter';
+      return 'Waning Crescent';
+    }
+
+    function getDayData(year, month, day) {
+      const key = toDateKey(year, month, day);
+      const evt = KEY_EVENTS[key];
+      const meta = MONTH_META[month];
+      const dateObj = new Date(year, month, day);
+      const moonPhase = getMoonPhaseLabel(dateObj);
+
+      if (evt) {
+        return {
+          key,
+          dateObj,
+          moonPhase,
+          isMajor: true,
+          ...evt
+        };
+      }
+
+      // Thoughtful fallback for routine days so every date feels alive
+      return {
+        key,
+        dateObj,
+        moonPhase,
+        isMajor: false,
+        headline: `${MONTH_NAMES[month]} Steady Momentum • ${moonPhase}`,
+        transits: [`Daily Lunar Tone: ${moonPhase}`, meta.backdrop],
+        natalHit: month <= 2 ? 'Active Q1 Audit Axis (10H Saturn / 3H-2H Mars Rx / 2H Jupiter Rx)' : 'Monthly Solar Flow Supporting Your Core Taurus–Cancer–Aries Axis',
+        cats: month <= 2 ? ['career'] : ['personal'],
+        rating: moonPhase.includes('Full') || moonPhase.includes('New') ? 'Green Light' : 'Audit & Refine',
+        intents: moonPhase.includes('Waning') ? ['rest_recharge', 'financial_audits'] : ['career_moves'],
+        pro: meta.proBase,
+        personal: meta.personalBase
+      };
+    }
+
+    /* =====================================================================
+       5. RENDER FUNCTIONS
+    ===================================================================== */
+    function renderTabs() {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`view-${state.activeTab}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === state.activeTab;
+        btn.className = `nav-btn px-4 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all ${
+          active ? 'bg-gold/20 text-gold-light border border-gold/35 shadow' : 'text-slate-400 hover:text-slate-200 border border-transparent'
+        }`;
+      });
+
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === state.activeTab;
+        btn.className = `mobile-nav-btn flex flex-col items-center justify-center gap-1 py-2 transition-colors ${
+          active ? 'text-gold-light' : 'text-slate-400'
+        }`;
+      });
+    }
+
+    function renderCalendar() {
+      const year = 2027;
+      const m = state.month;
+      const firstDay = new Date(year, m, 1).getDay();
+      const daysInMonth = new Date(year, m + 1, 0).getDate();
+
+      document.getElementById('calendarMonthLabel').textContent = `${MONTH_NAMES[m].toUpperCase()} 2027`;
+      document.getElementById('calendarMonthTheme').textContent = MONTH_META[m].theme;
+
+      // Update filter pills
+      document.querySelectorAll('.cal-filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === state.calFilter;
+        btn.className = `cal-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all border ${
+          active ? 'bg-gold/20 text-gold-light border-gold/45' : 'bg-obsidian/50 text-slate-400 border-white/10 hover:text-slate-200'
+        }`;
+      });
+
+      const grid = document.getElementById('calendarGrid');
+      grid.innerHTML = '';
+
+      // Leading blanks
+      for (let i = 0; i < firstDay; i++) {
+        const blank = document.createElement('div');
+        blank.className = 'min-h-[62px] sm:min-h-[82px] rounded-xl bg-white/[0.015] border border-white/[0.03]';
+        grid.appendChild(blank);
+      }
+
+      const monthEvents = [];
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const key = toDateKey(year, m, d);
+        const evt = KEY_EVENTS[key];
+        const hasNote = Boolean(state.notes[key]?.trim());
+
+        if (evt) monthEvents.push({ day: d, key, ...evt });
+
+        const matchesFilter = state.calFilter === 'all' || (evt && evt.cats.includes(state.calFilter));
+
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = `relative min-h-[62px] sm:min-h-[84px] rounded-xl p-2 flex flex-col justify-between text-left transition-all border ${
+          evt && evt.peak ? 'peak-day-ring bg-gold/[0.09] border-gold/45' :
+          evt ? 'bg-midnight/90 border-gold/25 hover:border-gold/55' :
+          'bg-obsidian/50 border-white/[0.06] hover:border-white/20'
+        } ${!matchesFilter && state.calFilter !== 'all' ? 'opacity-30' : 'opacity-100'}`;
+
+        // Day number + Note icon
+        const topRow = document.createElement('div');
+        topRow.className = 'w-full flex items-center justify-between';
+        topRow.innerHTML = `<span class="text-xs sm:text-sm font-semibold ${evt ? 'text-gold-light' : 'text-slate-300'}">${d}</span>${hasNote ? '<span class="w-1.5 h-1.5 rounded-full bg-sky-400" title="Has saved note"></span>' : ''}`;
+        cell.appendChild(topRow);
+
+        // Short snippet on desktop for major events
+        if (evt) {
+          const label = document.createElement('div');
+          label.className = 'hidden sm:block text-[10px] leading-tight text-slate-300 line-clamp-2 my-1';
+          label.textContent = evt.headline;
+          cell.appendChild(label);
+
+          const dotsRow = document.createElement('div');
+          dotsRow.className = 'flex items-center gap-1 mt-auto';
+          evt.cats.forEach(c => {
+            const dot = document.createElement('span');
+            dot.className = `w-2 h-2 rounded-full dot-${c}`;
+            dotsRow.appendChild(dot);
+          });
+          cell.appendChild(dotsRow);
+        }
+
+        cell.addEventListener('click', () => openDrawer(year, m, d));
+        grid.appendChild(cell);
+      }
+
+      // Render Month Highlights strip
+      const list = document.getElementById('monthHighlightsList');
+      list.innerHTML = '';
+      document.getElementById('monthEventCount').textContent = monthEvents.length ? `${monthEvents.length} major transit${monthEvents.length > 1 ? 's' : ''}` : 'Steady monthly flow';
+
+      if (monthEvents.length === 0) {
+        list.innerHTML = `<div class="col-span-full text-xs text-slate-400 italic py-2">${MONTH_META[m].backdrop} Click any day above to view daily guidance or add journal notes.</div>`;
+      } else {
+        monthEvents.forEach(ev => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'text-left glass-card glass-card-hover rounded-xl p-3.5 border border-gold/20 flex flex-col gap-1.5';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-gold-light uppercase tracking-wider">${MONTH_NAMES[m].slice(0,3)} ${ev.day}</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-slate-300 border border-white/10">${ev.rating}</span>
+            </div>
+            <p class="font-serif text-base text-white leading-snug">${ev.headline}</p>
+            <p class="text-[11px] text-slate-400 line-clamp-2">${ev.transits[0]}</p>
+          `;
+          card.addEventListener('click', () => openDrawer(year, m, ev.day));
+          list.appendChild(card);
+        });
+      }
+    }
+
+    function renderRoadmap() {
+      const container = document.getElementById('roadmapTimeline');
+      container.innerHTML = '';
+      const keys = Object.keys(KEY_EVENTS).sort();
+
+      keys.forEach(key => {
+        const [y, mStr, dStr] = key.split('-');
+        const m = parseInt(mStr, 10) - 1;
+        const d = parseInt(dStr, 10);
+        const ev = KEY_EVENTS[key];
+
+        const row = document.createElement('div');
+        row.className = 'relative pl-11 sm:pl-16';
+        row.innerHTML = `
+          <div class="absolute left-[11px] sm:left-[19px] top-4 w-3 h-3 rounded-full ${ev.peak ? 'dot-career scale-110' : 'bg-gold/60 border border-gold-light'}"></div>
+          <button type="button" class="w-full text-left glass-card glass-card-hover rounded-2xl p-4 sm:p-5 space-y-1.5 ${ev.peak ? 'border-gold/45' : ''}">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-display text-xs tracking-widest text-gold-light uppercase">${MONTH_NAMES[m]} ${d}, ${y}</span>
+              <span class="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${getRatingClasses(ev.rating)}">${ev.rating}</span>
+            </div>
+            <h3 class="font-serif text-xl sm:text-2xl text-white leading-tight">${ev.headline}</h3>
+            <p class="text-xs text-slate-400">${ev.transits[0]}</p>
+            <p class="text-xs sm:text-sm text-slate-300 pt-1">${ev.pro}</p>
+          </button>
+        `;
+        row.querySelector('button').addEventListener('click', () => openDrawer(2027, m, d));
+        container.appendChild(row);
+      });
+    }
+
+    function renderBlueprint() {
+      document.querySelectorAll('.bp-cat-btn').forEach(btn => {
+        const active = btn.dataset.bpCat === state.bpCat;
+        btn.className = `bp-cat-btn px-3 py-1 rounded-full text-[11px] font-medium whitespace-nowrap transition-all ${
+          active ? 'bg-gold/25 text-gold-light' : 'text-slate-400 hover:text-slate-200'
+        }`;
+      });
+
+      const q = state.bpSearch.trim().toLowerCase();
+      const filtered = NATAL_DATA.filter(item => {
+        const catOk = state.bpCat === 'all' || item.cat === state.bpCat;
+        const searchOk = !q || item.title.toLowerCase().includes(q) || item.detail.toLowerCase().includes(q) || item.note.toLowerCase().includes(q);
+        return catOk && searchOk;
+      });
+
+      const grid = document.getElementById('blueprintGrid');
+      grid.innerHTML = '';
+      filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'glass-card glass-card-hover rounded-2xl p-4 space-y-1.5';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="font-display text-sm text-gold-light tracking-wide">${item.title}</h4>
+            <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/5 text-slate-400">${item.cat}</span>
+          </div>
+          <p class="text-xs font-semibold text-white/90">${item.detail}</p>
+          <p class="text-xs text-slate-300 leading-relaxed">${item.note}</p>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderDecisions() {
+      const intentLabels = {
+        career_moves: 'Career Moves',
+        financial_audits: 'Financial Audits',
+        high_stakes: 'High-Stakes Meetings',
+        rest_recharge: 'Rest & Recharge',
+        eclipses_rx: 'Eclipses & Retrogrades'
+      };
+
+      document.querySelectorAll('.intent-btn').forEach(btn => {
+        const active = btn.dataset.intent === state.activeIntent;
+        btn.className = `intent-btn px-4 py-2 rounded-full text-xs font-medium border transition-all ${
+          active ? 'bg-gold/20 text-gold-light border-gold/50' : 'bg-obsidian/60 text-slate-400 border-white/10 hover:text-white'
+        }`;
+      });
+
+      document.getElementById('intentResultsTitle').textContent = `${intentLabels[state.activeIntent]} — Key 2027 Windows`;
+      const list = document.getElementById('intentResultsList');
+      list.innerHTML = '';
+
+      const matches = Object.keys(KEY_EVENTS).sort().filter(k => KEY_EVENTS[k].intents.includes(state.activeIntent));
+      matches.forEach(k => {
+        const [y, mStr, dStr] = k.split('-');
+        const m = parseInt(mStr, 10) - 1;
+        const d = parseInt(dStr, 10);
+        const ev = KEY_EVENTS[k];
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'w-full text-left glass-card glass-card-hover rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+        card.innerHTML = `
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-gold-light">${MONTH_NAMES[m]} ${d}, ${y}</p>
+            <h4 class="font-serif text-lg text-white">${ev.headline}</h4>
+            <p class="text-xs text-slate-400 mt-0.5">${ev.pro}</p>
+          </div>
+          <span class="shrink-0 text-[10px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full ${getRatingClasses(ev.rating)}">${ev.rating}</span>
+        `;
+        card.addEventListener('click', () => openDrawer(2027, m, d));
+        list.appendChild(card);
+      });
+
+      // Saved Journal Notes
+      const notesList = document.getElementById('savedNotesList');
+      const noteKeys = Object.keys(state.notes).filter(k => state.notes[k]?.trim()).sort().reverse();
+      document.getElementById('savedNotesCount').textContent = `${noteKeys.length} entr${noteKeys.length === 1 ? 'y' : 'ies'}`;
+      notesList.innerHTML = '';
+
+      if (!noteKeys.length) {
+        notesList.innerHTML = `<p class="text-xs text-slate-400 italic">No saved reflections yet. Click any day in the Calendar or Roadmap to log your outcomes, wins, and ideas.</p>`;
+      } else {
+        noteKeys.forEach(k => {
+          const [y, mStr, dStr] = k.split('-');
+          const m = parseInt(mStr, 10) - 1;
+          const d = parseInt(dStr, 10);
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'w-full text-left bg-obsidian/60 hover:bg-obsidian border border-white/10 hover:border-gold/35 rounded-xl p-3 transition-all';
+          item.innerHTML = `
+            <p class="text-[10px] font-semibold text-gold-light uppercase tracking-wider mb-1">${MONTH_NAMES[m]} ${d}, ${y}</p>
+            <p class="text-xs text-slate-300 whitespace-pre-line line-clamp-3">${escapeHtml(state.notes[k])}</p>
+          `;
+          item.addEventListener('click', () => openDrawer(2027, m, d));
+          notesList.appendChild(item);
+        });
+      }
+    }
+
+    function getRatingClasses(rating) {
+      if (rating === 'Power Peak') return 'bg-gold/20 text-gold-light border border-gold/45';
+      if (rating === 'Green Light') return 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+      if (rating === 'Caution') return 'bg-rose-500/20 text-rose-300 border border-rose-400/40';
+      return 'bg-violet-500/20 text-violet-300 border border-violet-400/40';
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    /* =====================================================================
+       6. SLIDE-OVER DAY DRAWER
+    ===================================================================== */
+    function openDrawer(year, month, day) {
+      const data = getDayData(year, month, day);
+      state.selectedDate = data.key;
+
+      const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      document.getElementById('drawerDateTitle').textContent = `${dayNames[data.dateObj.getDay()]}, ${MONTH_NAMES[month]} ${day}, ${year}`;
+      document.getElementById('drawerHeadline').textContent = data.headline;
+      document.getElementById('drawerMoonPhase').textContent = data.moonPhase;
+
+      const badge = document.getElementById('drawerRatingBadge');
+      badge.textContent = data.rating;
+      badge.className = `px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider ${getRatingClasses(data.rating)}`;
+
+      document.getElementById('drawerTransits').innerHTML = data.transits.map(t => `<p>• ${t}</p>`).join('');
+      document.getElementById('drawerNatalHit').textContent = data.natalHit;
+      document.getElementById('drawerProGuidance').textContent = data.pro;
+      document.getElementById('drawerPersonalGuidance').textContent = data.personal;
+
+      const existing = state.notes[data.key] || '';
+      document.getElementById('drawerNoteInput').value = existing;
+      document.getElementById('noteStatus').textContent = existing ? 'Saved locally' : '';
+      document.getElementById('deleteNoteBtn').classList.toggle('hidden', !existing);
+
+      const drawer = document.getElementById('dayDrawer');
+      drawer.classList.remove('pointer-events-none');
+      document.getElementById('drawerBackdrop').classList.remove('opacity-0');
+      document.getElementById('drawerPanel').classList.remove('translate-x-full');
+    }
+
+    function closeDrawer() {
+      const drawer = document.getElementById('dayDrawer');
+      document.getElementById('drawerBackdrop').classList.add('opacity-0');
+      document.getElementById('drawerPanel').classList.add('translate-x-full');
+      setTimeout(() => drawer.classList.add('pointer-events-none'), 300);
+    }
+
+    /* =====================================================================
+       7. EVENT LISTENERS & INITIALIZATION
+    ===================================================================== */
+    document.querySelectorAll('[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeTab = btn.dataset.tab;
+        renderTabs();
+        if (state.activeTab === 'decisions') renderDecisions();
+      });
+    });
+
+    document.getElementById('prevMonthBtn').addEventListener('click', () => {
+      state.month = (state.month + 11) % 12;
+      renderCalendar();
+    });
+    document.getElementById('nextMonthBtn').addEventListener('click', () => {
+      state.month = (state.month + 1) % 12;
+      renderCalendar();
+    });
+
+    document.querySelectorAll('.cal-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.calFilter = btn.dataset.filter;
+        renderCalendar();
+      });
+    });
+
+    document.querySelectorAll('.bp-cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.bpCat = btn.dataset.bpCat;
+        renderBlueprint();
+      });
+    });
+
+    document.getElementById('natalSearch').addEventListener('input', e => {
+      state.bpSearch = e.target.value;
+      renderBlueprint();
+    });
+
+    document.querySelectorAll('.intent-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeIntent = btn.dataset.intent;
+        renderDecisions();
+      });
+    });
+
+    document.getElementById('jumpPeakBtn').addEventListener('click', () => {
+      state.activeTab = 'calendar';
+      state.month = 2; // March 2027 Super-Peak
+      state.calFilter = 'all';
+      renderTabs();
+      renderCalendar();
+      openDrawer(2027, 2, 16); // Neptune exact on MC
+    });
+
+    document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+    document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+
+    document.getElementById('saveNoteBtn').addEventListener('click', () => {
+      if (!state.selectedDate) return;
+      const val = document.getElementById('drawerNoteInput').value.trim();
+      if (val) {
+        state.notes[state.selectedDate] = val;
+        document.getElementById('noteStatus').textContent = 'Saved locally';
+        document.getElementById('deleteNoteBtn').classList.remove('hidden');
+        showToast('Saved to your 2027 Astro Bible');
+      } else {
+        delete state.notes[state.selectedDate];
+        document.getElementById('noteStatus').textContent = '';
+        document.getElementById('deleteNoteBtn').classList.add('hidden');
+      }
+      persistNotes();
+      renderCalendar();
+      if (state.activeTab === 'decisions') renderDecisions();
+    });
+
+    document.getElementById('deleteNoteBtn').addEventListener('click', () => {
+      if (!state.selectedDate) return;
+      delete state.notes[state.selectedDate];
+      document.getElementById('drawerNoteInput').value = '';
+      document.getElementById('noteStatus').textContent = '';
+      document.getElementById('deleteNoteBtn').classList.add('hidden');
+      persistNotes();
+      renderCalendar();
+      if (state.activeTab === 'decisions') renderDecisions();
+      showToast('Note cleared');
+    });
+
+    document.getElementById('exportNotesBtn').addEventListener('click', () => {
+      const keys = Object.keys(state.notes).filter(k => state.notes[k]?.trim()).sort();
+      if (!keys.length) {
+        showToast('No journal notes to export yet');
+        return;
+      }
+      const text = keys.map(k => `=== ${k} ===\n${state.notes[k]}\n`).join('\n');
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '2027-Astro-Bible-Journal.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Journal exported as .txt');
+    });
+
+    // Initial render
+    renderTabs();
+    renderCalendar();
+    renderRoadmap();
+    renderBlueprint();
+    renderDecisions();
+  </script>
+</body>
+</html>
